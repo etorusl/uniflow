@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "UniFlow",
+    "slug": "uniflow",
+    "scheme": "uniflow",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "platforms": ["android"],
+    "android": {
+      "package": "com.uniflow.app"
+    },
+    "plugins": [
+      ["expo-router", { "asyncRoutes": false }],
+      "expo-dev-client",
+      "expo-secure-store",
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
