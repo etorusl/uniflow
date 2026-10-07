@@ -7,6 +7,7 @@ import { pageStyles } from '../../shared/empty-state';
 import { useAuth } from './auth-context';
 
 type Mode = 'login' | 'register' | 'forgot' | 'reset';
+const resetCodePattern = /^[A-Za-z0-9_-]{43}$/;
 const titles: Record<Mode, string> = {
   login: 'Рады видеть вас',
   register: 'Ваш новый учебный ритм',
@@ -14,9 +15,16 @@ const titles: Record<Mode, string> = {
   reset: 'Новый пароль',
 };
 export function AuthForm({ mode }: { mode: Mode }) {
-  const { login } = useAuth();
+  const { login, refresh } = useAuth();
   const params = useLocalSearchParams<{ token?: string }>();
+  const destination = {};
+  function goAfterLogin() {
+    router.replace('/');
+  }
   const [email, setEmail] = useState('');
+  const [resetCode, setResetCode] = useState('');
+  const linkedCode =
+    typeof params.token === 'string' && resetCodePattern.test(params.token) ? params.token : null;
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [error, setError] = useState('');
@@ -29,7 +37,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
     try {
       if (mode === 'login') {
         await login(email.trim().toLowerCase(), password);
-        router.replace('/');
+        goAfterLogin();
       } else if (mode === 'register') {
         resultData(
           await api.POST('/api/v1/auth/register', {
@@ -42,17 +50,22 @@ export function AuthForm({ mode }: { mode: Mode }) {
           }),
         );
         await login(email.trim().toLowerCase(), password);
-        router.replace('/');
+        goAfterLogin();
       } else if (mode === 'forgot')
         setMessage(
           resultData(await api.POST('/api/v1/auth/forgot-password', { body: { email } })).message,
         );
       else {
-        if (!params.token) throw new Error('В ссылке нет токена. Запросите новое письмо.');
+        const token = linkedCode ?? resetCode.trim();
+        if (!resetCodePattern.test(token))
+          throw new Error('Вставьте код восстановления из письма.');
         const result = await api.POST('/api/v1/auth/reset-password', {
-          body: { token: params.token, password },
+          body: { token, password },
         });
         setMessage(resultData(result).message);
+        setPassword('');
+        setResetCode('');
+        await refresh();
       }
     } catch (error) {
       setError(errorMessage(error));
@@ -67,9 +80,18 @@ export function AuthForm({ mode }: { mode: Mode }) {
           {titles[mode]}
         </Text>
         <Text style={pageStyles.subtitle}>
-          {mode === 'register'
-            ? 'Создайте аккаунт, чтобы собрать планы в одном месте.'
-            : 'Расписание и задания ждут вас в UniFlow.'}
+          {
+            {
+              login: 'Расписание и задания ждут вас в UniFlow.',
+              register: 'Создайте аккаунт, чтобы собрать планы в одном месте.',
+              forgot: 'Укажите email аккаунта. Мы отправим ссылку и код восстановления.',
+              reset: message
+                ? 'Войдите с новым паролем.'
+                : linkedCode
+                  ? 'Придумайте новый пароль для входа в UniFlow.'
+                  : 'Скопируйте код из письма и придумайте новый пароль.',
+            }[mode]
+          }
         </Text>
       </View>
       {mode === 'register' && (
@@ -92,7 +114,17 @@ export function AuthForm({ mode }: { mode: Mode }) {
           maxLength={254}
         />
       )}
-      {['login', 'register', 'reset'].includes(mode) && (
+      {mode === 'reset' && !linkedCode && !message && (
+        <Field
+          label="Код из письма"
+          value={resetCode}
+          onChangeText={setResetCode}
+          autoCorrect={false}
+          autoComplete="off"
+          secureTextEntry
+        />
+      )}
+      {(mode === 'login' || mode === 'register' || (mode === 'reset' && !message)) && (
         <Field
           label={mode === 'login' ? 'Пароль' : 'Пароль — не менее 12 символов'}
           value={password}
@@ -105,6 +137,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
       )}
       {!!error && <Notice message={error} />}
       {!!message && <Notice message={message} success />}
+      {mode === 'forgot' && (
+        <Link href="/reset-password" style={formStyles.link}>
+          Ввести код из письма
+        </Link>
+      )}
       {!(message && mode === 'reset') && (
         <Button
           busy={busy}
@@ -120,10 +157,10 @@ export function AuthForm({ mode }: { mode: Mode }) {
         />
       )}
       <View style={formStyles.row}>
-        <Link href="/login" style={formStyles.link}>
+        <Link href={{ pathname: '/login', params: destination }} style={formStyles.link}>
           Вход
         </Link>
-        <Link href="/register" style={formStyles.link}>
+        <Link href={{ pathname: '/register', params: destination }} style={formStyles.link}>
           Регистрация
         </Link>
         {mode === 'login' && (
