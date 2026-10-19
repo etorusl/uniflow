@@ -29,3 +29,5 @@ pnpm dev
 Для подключения локальных портов выполните `pnpm android:connect`. Список подключённых телефонов показывает `pnpm android:devices`. На экране восстановления можно вставить одноразовый код из письма.
 
 Для запуска эмулятора используйте `pnpm android:emulator`, затем `pnpm android:open`. После работы выполните `pnpm android:emulator:stop`, `pnpm dev:stop` и `pnpm infra:down`.
+
+Команда `pnpm android:build:stop` завершает процессы Gradle и Kotlin проекта. Если для Docker используется отдельная Colima, выключите её через `colima stop`.
