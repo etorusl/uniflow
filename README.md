@@ -207,7 +207,29 @@ pnpm build:android   # Экспорт JavaScript и ресурсов Android
 
 ### Android
 
-Для собственной development build нужны JDK 17, Android SDK и запущенный Android Emulator либо устройство с включённой USB-отладкой. После запуска `pnpm dev` выполните `pnpm dev:android` в отдельном терминале. Результат проверки нативной сборки будет зафиксирован отдельно.
+Нужны JDK 17, Android SDK и запущенный Android Emulator либо устройство с разрешённой USB-отладкой. Установите Android Studio и через SDK Manager добавьте Android SDK Platform 37, Build-Tools 36.0.0, Platform-Tools и Emulator. Нативная сборка также использует NDK 27.1.12297006 и CMake 3.22.1; при принятых лицензиях Gradle устанавливает недостающие компоненты. На Apple Silicon выбирайте ARM64-образ эмулятора. Первая сборка скачивает зависимости и может занять заметное время.
+
+Для стандартной установки Android Studio на macOS:
+
+```sh
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+pnpm android:devices
+pnpm android:connect
+pnpm dev:android
+```
+
+Сначала выполните основной запуск `pnpm dev` в другом терминале. Он уже обслуживает Android через тот же Metro на порту 8081. `dev:android` собирает, устанавливает и открывает development build, затем повторяет подключение локальных портов. Если подключено несколько устройств, задайте `ANDROID_SERIAL` для `android:connect` и выберите нужное устройство при запуске Expo. После перезапуска эмулятора повторите `pnpm android:connect`.
+
+Скрипты учитывают `ANDROID_HOME`/`ANDROID_SDK_ROOT` и `JAVA_HOME`; без них на macOS ищут стандартный SDK Android Studio и Homebrew JDK 17. Для локально подготовленного окружения автоматически распознаются SDK и AVD в `.local/`, поэтому на текущей машине эти экспорты не нужны. `android:connect` использует ADB reverse для Metro и API на localhost; телефон по USB тоже может обращаться к `http://localhost:3000` без открытия серверных портов в сети. Для внешнего адреса API перенаправляется только Metro.
+
+Development build требует работающего Metro и API. Это отдельное приложение `com.uniflow.app`, а не Expo Go; APK для самостоятельного использования и публикация в Google Play готовятся отдельно. Офлайн-синхронизация не включена.
+
+Локально проверена development build на ARM64-эмуляторе Android 16 (API 36): регистрация без письма, восстановление сессии после остановки приложения, создание предмета и задания, выполнение со статистикой, отображение расписания и смена пароля через `uniflow://reset-password?token=…`. Если ссылка не открывается, введите одноразовый код из письма на экране восстановления.
+
+### Проверенный объём
+
+Проверены генерация OpenAPI и локальная Android development build. Интеграционные тесты используют PostgreSQL, хранилище файлов и локальную почту. Для проверки release-сборки, физического устройства и доставки FCM нужны отдельные прогоны.
 
 ### CI
 
