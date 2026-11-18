@@ -33,6 +33,8 @@
     "android:open": "node scripts/android.mjs open",
     "android:close": "node scripts/android.mjs close",
     "android:build:stop": "node scripts/android-build-stop.mjs",
+    "android:release": "node scripts/android-release.mjs build",
+    "android:release:open": "node scripts/android-release.mjs open",
     "build:server": "pnpm --filter @uniflow/server build",
     "build:android": "node scripts/client.mjs export --platform android",
     "build": "pnpm build:server && pnpm build:android",
