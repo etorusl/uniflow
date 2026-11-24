@@ -15,12 +15,23 @@
                 }
               }
             }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
         "summary": "Process liveness",
         "tags": [
           "Health"
-        ]
+        ],
+        "security": []
       }
     },
     "/api/v1/health/ready": {
@@ -47,12 +58,23 @@
                 }
               }
             }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
         "summary": "Database, queue, storage and SMTP readiness",
         "tags": [
           "Health"
-        ]
+        ],
+        "security": []
       }
     },
     "/api/v1/auth/register": {
@@ -81,7 +103,27 @@
             }
           },
           "400": {
-            "description": "",
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Превышено число попыток",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
             "content": {
               "application/json": {
                 "schema": {
@@ -93,13 +135,26 @@
         },
         "tags": [
           "Account"
-        ]
+        ],
+        "security": []
       }
     },
     "/api/v1/auth/login": {
       "post": {
         "operationId": "AuthController_login",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "x-uniflow-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "native"
+              ]
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -116,13 +171,13 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LoginResponseDto"
+                  "$ref": "#/components/schemas/NativeLoginResponse"
                 }
               }
             }
           },
           "400": {
-            "description": "",
+            "description": "Некорректные данные или недопустимая операция",
             "content": {
               "application/json": {
                 "schema": {
@@ -132,7 +187,27 @@
             }
           },
           "401": {
-            "description": "",
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Превышено число попыток",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
             "content": {
               "application/json": {
                 "schema": {
@@ -144,7 +219,8 @@
         },
         "tags": [
           "Account"
-        ]
+        ],
+        "security": []
       }
     },
     "/api/v1/auth/session": {
@@ -171,15 +247,35 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Account"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Account"
         ]
       }
     },
@@ -207,15 +303,45 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Account"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Account"
         ]
       }
     },
@@ -245,7 +371,27 @@
             }
           },
           "400": {
-            "description": "",
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Превышено число попыток",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
             "content": {
               "application/json": {
                 "schema": {
@@ -257,7 +403,8 @@
         },
         "tags": [
           "Account"
-        ]
+        ],
+        "security": []
       }
     },
     "/api/v1/auth/reset-password": {
@@ -286,7 +433,27 @@
             }
           },
           "400": {
-            "description": "",
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Превышено число попыток",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
             "content": {
               "application/json": {
                 "schema": {
@@ -298,7 +465,8 @@
         },
         "tags": [
           "Account"
-        ]
+        ],
+        "security": []
       }
     },
     "/api/v1/users/me": {
@@ -325,15 +493,55 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Profile"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Profile"
         ]
       }
     },
@@ -373,15 +581,45 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Subjects"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Subjects"
         ]
       },
       "post": {
@@ -407,15 +645,55 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Subjects"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Subjects"
         ]
       }
     },
@@ -452,15 +730,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Subjects"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Subjects"
         ]
       },
       "delete": {
@@ -478,15 +806,55 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Subjects"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Subjects"
         ]
       }
     },
@@ -526,15 +894,45 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Teachers"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Teachers"
         ]
       },
       "post": {
@@ -560,15 +958,55 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Teachers"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Teachers"
         ]
       }
     },
@@ -605,15 +1043,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Teachers"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Teachers"
         ]
       },
       "delete": {
@@ -631,15 +1119,55 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Teachers"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Teachers"
         ]
       }
     },
@@ -679,15 +1207,45 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Schedule"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Schedule"
         ]
       },
       "post": {
@@ -713,15 +1271,55 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Schedule"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Schedule"
         ]
       }
     },
@@ -758,15 +1356,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Schedule"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Schedule"
         ]
       },
       "delete": {
@@ -784,15 +1432,55 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Schedule"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Schedule"
         ]
       }
     },
@@ -829,15 +1517,45 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Schedule"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Schedule"
         ]
       }
     },
@@ -875,15 +1593,65 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Schedule"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Schedule"
         ]
       },
       "delete": {
@@ -909,15 +1677,55 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Schedule"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Schedule"
         ]
       }
     },
@@ -957,15 +1765,45 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Semesters"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Semesters"
         ]
       },
       "post": {
@@ -991,15 +1829,55 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Semesters"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Semesters"
         ]
       }
     },
@@ -1036,15 +1914,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Semesters"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Semesters"
         ]
       },
       "delete": {
@@ -1062,15 +1990,55 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Semesters"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Semesters"
         ]
       }
     },
@@ -1134,15 +2102,45 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Tasks"
         ]
       },
       "post": {
@@ -1168,15 +2166,55 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Tasks"
         ]
       }
     },
@@ -1203,15 +2241,55 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Tasks"
         ]
       },
       "patch": {
@@ -1246,15 +2324,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Tasks"
         ]
       },
       "delete": {
@@ -1272,15 +2400,55 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Tasks"
         ]
       }
     },
@@ -1307,15 +2475,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Tasks"
         ]
       }
     },
@@ -1342,15 +2560,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Tasks"
         ]
       }
     },
@@ -1377,15 +2645,55 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Tasks"
         ]
       }
     },
@@ -1403,15 +2711,35 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Statistics"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Statistics"
         ]
       }
     },
@@ -1487,15 +2815,55 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group tasks"
         ]
       }
     },
@@ -1535,15 +2903,55 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       },
       "post": {
@@ -1569,15 +2977,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       }
     },
@@ -1605,15 +3063,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       }
     },
@@ -1640,15 +3148,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       },
       "patch": {
@@ -1683,15 +3241,75 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       },
       "delete": {
@@ -1709,15 +3327,65 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       }
     },
@@ -1754,15 +3422,75 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       }
     },
@@ -1823,15 +3551,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       }
     },
@@ -1869,15 +3647,75 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       },
       "delete": {
@@ -1903,15 +3741,65 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       }
     },
@@ -1939,15 +3827,75 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       }
     },
@@ -1967,15 +3915,75 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       }
     },
@@ -2012,15 +4020,75 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       }
     },
@@ -2068,15 +4136,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       },
       "post": {
@@ -2111,15 +4229,75 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       }
     },
@@ -2147,15 +4325,65 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Groups"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Groups"
         ]
       }
     },
@@ -2230,15 +4458,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group tasks"
         ]
       },
       "post": {
@@ -2273,15 +4551,75 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group tasks"
         ]
       }
     },
@@ -2316,15 +4654,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group tasks"
         ]
       },
       "patch": {
@@ -2367,15 +4755,75 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group tasks"
         ]
       },
       "delete": {
@@ -2401,15 +4849,65 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group tasks"
         ]
       }
     },
@@ -2444,15 +4942,75 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group tasks"
         ]
       }
     },
@@ -2487,15 +5045,75 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group tasks"
         ]
       }
     },
@@ -2551,15 +5169,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group tasks"
         ]
       }
     },
@@ -2586,15 +5254,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group tasks"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group tasks"
         ]
       }
     },
@@ -2634,15 +5352,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Files"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Files"
         ]
       },
       "post": {
@@ -2703,15 +5471,75 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Files"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Files"
         ]
       }
     },
@@ -2739,15 +5567,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Files"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Files"
         ]
       }
     },
@@ -2767,15 +5645,65 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Files"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Files"
         ]
       }
     },
@@ -2823,15 +5751,65 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group materials"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group materials"
         ]
       },
       "post": {
@@ -2866,15 +5844,75 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group materials"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group materials"
         ]
       }
     },
@@ -2919,15 +5957,75 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group materials"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group materials"
         ]
       },
       "delete": {
@@ -2953,15 +6051,65 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Недостаточно прав",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Group materials"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Group materials"
         ]
       }
     },
@@ -2979,15 +6127,35 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Notifications"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Notifications"
         ]
       },
       "patch": {
@@ -3013,15 +6181,55 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Notifications"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Notifications"
         ]
       }
     },
@@ -3042,15 +6250,55 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Notifications"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Notifications"
         ]
       }
     },
@@ -3073,15 +6321,55 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Notifications"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Notifications"
         ]
       }
     },
@@ -3099,15 +6387,35 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Notifications"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Notifications"
         ]
       }
     },
@@ -3127,22 +6435,72 @@
         "responses": {
           "204": {
             "description": ""
+          },
+          "400": {
+            "description": "Некорректные данные или недопустимая операция",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс отсутствует или недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или уникальности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет действующей сессии или неверные данные входа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorDto"
+                }
+              }
+            }
           }
         },
+        "tags": [
+          "Notifications"
+        ],
         "security": [
           {
             "bearer": []
           }
-        ],
-        "tags": [
-          "Notifications"
         ]
       }
     }
   },
   "info": {
-    "title": "UniFlow API",
-    "description": "Student planning and collaboration API",
+    "title": "UniFlow Android API",
+    "description": "Контракт Android. Непрозрачная Bearer-сессия. Описания общих ошибок добавлены по типам операций. Подготовлено по сохранённым схемам и правилам сервера, без нового запуска.",
     "version": "0.1.0",
     "contact": {}
   },
@@ -3151,9 +6509,9 @@
   "components": {
     "securitySchemes": {
       "bearer": {
+        "type": "http",
         "scheme": "bearer",
-        "bearerFormat": "JWT",
-        "type": "http"
+        "description": "Непрозрачный токен. Хранить в Expo SecureStore."
       }
     },
     "schemas": {
@@ -3296,7 +6654,7 @@
           "timeZone"
         ]
       },
-      "LoginResponseDto": {
+      "SessionDto": {
         "type": "object",
         "properties": {
           "user": {
@@ -3304,19 +6662,7 @@
           },
           "token": {
             "type": "string",
-            "description": "Токен сессии для Authorization: Bearer. Сохраните в SecureStore."
-          }
-        },
-        "required": [
-          "user",
-          "token"
-        ]
-      },
-      "SessionDto": {
-        "type": "object",
-        "properties": {
-          "user": {
-            "$ref": "#/components/schemas/UserDto"
+            "description": "Выдаётся при входе Android. Хранить в Expo SecureStore."
           }
         },
         "required": [
@@ -4406,9 +7752,7 @@
             "type": "string"
           },
           "url": {
-            "type": "string",
-            "format": "uri",
-            "description": "Ссылка для открытия приглашения в UniFlow на Android."
+            "type": "string"
           }
         },
         "required": [
@@ -4709,10 +8053,7 @@
             ]
           },
           "address": {
-            "type": "string",
-            "description": "Токен FCM устройства Android.",
-            "minLength": 20,
-            "maxLength": 1024
+            "type": "string"
           },
           "refreshOnly": {
             "type": "boolean",
@@ -4787,6 +8128,22 @@
         "required": [
           "items",
           "unreadCount"
+        ]
+      },
+      "NativeLoginResponse": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/UserDto"
+          },
+          "token": {
+            "type": "string",
+            "description": "Выдаётся при входе Android. Хранить в Expo SecureStore."
+          }
+        },
+        "required": [
+          "user",
+          "token"
         ]
       }
     }
