@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniFlow · Справочник REST API</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#17223b;--accent:#5541c6;--line:#dde2ed;--dim:#55637e;--wash:#f5f6fa;--tint:#efecfc;--head:72px}
+body{margin:0;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}html{scroll-padding-top:calc(var(--head) + 18px)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+header{background:#fff;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+.bar,.layout{max-width:1220px;margin:auto;padding:0 28px;display:grid;grid-template-columns:215px minmax(0,1fr);gap:44px}
+.bar{align-items:center;min-height:var(--head)}
+.brand{font-size:23px;font-weight:800;letter-spacing:-.7px;text-decoration:none}.brand small{font-size:14px;color:var(--dim);font-weight:550;letter-spacing:0;border-left:1px solid var(--line);margin-left:11px;padding-left:11px}
+nav{position:sticky;top:var(--head);height:calc(100vh - var(--head));overflow:auto;padding:24px 12px 30px 0;border-right:1px solid var(--line);font-size:14px}
+nav a,.jump{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink);gap:8px;padding:5px 9px;border-radius:6px}
+nav a:hover,nav a.active,.jump:hover{background:var(--tint);color:var(--accent)}
+nav a small{font-variant-numeric:tabular-nums;color:var(--dim)}.eyebrow{display:block;color:var(--accent);text-transform:uppercase;letter-spacing:1.6px;font-size:12px;font-weight:750;margin:22px 0 7px}nav .eyebrow{margin-left:9px}
+nav .eyebrow:first-child{margin-top:0}main{min-width:0;padding:18px 0 74px}
+h1,h2,h3{line-height:1.24;letter-spacing:-.03em;overflow-wrap:anywhere}h1{font-size:clamp(32px,4vw,47px);margin:10px 0 14px}
+h2{font-size:27px;margin:48px 0 16px}h3{font-size:20px;margin-top:30px}
+p{margin:12px 0}main>p:first-of-type{color:var(--dim);font-size:18px;max-width:720px}
+code,.verb{font:14px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+code{background:var(--wash);padding:2px 3px;border-radius:4px}pre{padding:18px 22px;background:#17223b;color:#f5f6fa;overflow:auto;border-radius:10px;line-height:1.4;margin:16px 0 24px}pre code{color:inherit;background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:var(--wash);font-size:13px;font-weight:650}td code{font-size:13px}
+article{border-top:1px solid var(--line);margin:0;padding:22px 0 13px}article h3{margin:0;display:flex;align-items:baseline;gap:12px}article h3 a{color:inherit;text-decoration:none;font:600 16px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}article h3 a:hover{color:var(--accent);text-decoration:underline}
+article p{font-size:15px}article p:first-of-type{font-size:17px;font-weight:600;margin:12px 0}
+article .meta{font-size:12px;color:var(--dim);margin-top:5px}article:target{border-top:3px solid var(--accent)}
+.verb{border-radius:5px;line-height:1.4;font-weight:750;font-size:12px;padding:3px 6px;min-width:61px;text-align:center;display:inline-block}
+.get{background:#dff5ee;color:#086445}.post{background:#e5efff;color:#1750a5}.patch,.put{background:#fff1d2;color:#854a00}.delete{background:#ffe5ec;color:#9f2048}.dto{background:var(--tint);color:var(--accent)}
+.search{position:relative}input{width:100%;font-size:16px;background:var(--wash);color:var(--ink);border:1px solid var(--line);padding:10px 13px;border-radius:9px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#matches{border:1px solid var(--line);position:absolute;box-shadow:0 12px 24px #17223b22;background:white;max-height:60vh;overflow:auto;top:calc(100% + 6px);border-radius:10px;left:0;right:0;padding:8px;font-size:14px}
+#matches a{display:block;text-decoration:none;padding:10px;color:var(--ink);border-radius:6px;overflow-wrap:anywhere}#matches a:hover,#matches a:focus-visible{background:var(--tint)}#matches small{display:block;color:var(--dim);margin-top:2px}
+.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 12px;margin:14px 0 22px;font-size:14px}.jump{color:var(--accent);overflow-wrap:anywhere;border-bottom:1px solid var(--line);padding:8px 4px}
+#quick{display:none}.top{float:right;font-size:13px;color:var(--dim);margin-top:7px}.docno{color:var(--dim);font-size:14px}
+@media(max-width:850px){.layout{display:block}.layout,.bar{padding:0 18px}.bar{grid-template-columns:auto minmax(0,1fr);gap:18px}nav{display:none}#quick{display:block}main{padding-top:10px}.brand small{display:none}td,th{padding:8px 5px}table{font-size:13px}td code{font-size:12px}article h3 a{font-size:14px}article h3{gap:7px}.verb{font-size:11px;min-width:53px}article p{font-size:14px}pre{padding:15px}input{padding:10px 8px}article a.top{float:none;display:inline-block;margin:4px 0}article h3{flex-wrap:wrap}}
+@media(max-width:540px){table{display:block;overflow:auto}td,th{min-width:72px}td:first-child{min-width:102px}td:last-child{min-width:143px}pre code{font-size:13px}}
+@media print{body{font-size:11pt}nav,header,#quick,.top,.index{display:none}main,.layout{padding:0;display:block}article,h2,h3,tr,pre{break-inside:avoid}h2,h3{break-after:avoid}pre,td,th{background:white;color:black}pre{white-space:pre-wrap}a{color:inherit;text-decoration:none}table{font-size:9pt}}</style>
+</head>
+<body id="start">
+<header><div class="bar">
+<a class="brand" href="#start">UniFlow<small>API 0.1.0</small></a>
+<div class="search"><input type="search" aria-label="Поиск по методам и схемам" aria-controls="matches" aria-expanded="false" autocomplete="off" placeholder="Поиск по методу, пути, полю или схеме">
+<div id="matches" aria-label="Результаты поиска" hidden></div></div>
+</div></header>
+<div class="layout">
+<nav aria-label="Содержание"><span class="eyebrow">Основы</span><a href="#connection">Подключение</a>
+<a href="#session">Сессия и права</a>
+<a href="#examples">Примеры запросов</a>
+<a href="#errors">Обработка ошибок</a>
+<span class="eyebrow">Методы</span><a href="#group-1">Состояние сервиса<small>2</small></a>
+<a href="#group-2">Учётная запись<small>6</small></a>
+<a href="#group-3">Профиль<small>1</small></a>
+<a href="#group-4">Предметы<small>4</small></a>
+<a href="#group-5">Преподаватели<small>4</small></a>
+<a href="#group-6">Расписание<small>7</small></a>
+<a href="#group-7">Семестры<small>4</small></a>
+<a href="#group-8">Личные задания<small>8</small></a>
+<a href="#group-9">Статистика<small>1</small></a>
+<a href="#group-10">Групповые задания<small>10</small></a>
+<a href="#group-11">Группы и права<small>16</small></a>
+<a href="#group-12">Вложения<small>4</small></a>
+<a href="#group-13">Материалы групп<small>4</small></a>
+<a href="#group-14">Напоминания<small>6</small></a>
+<span class="eyebrow">Контракт</span><a href="#schemas">Схемы данных<small>62</small></a>
+<a href="openapi.json">OpenAPI 3.0.0 ↗</a></nav>
+<main>
+<span class="eyebrow">UniFlow для Android</span>
+<h1>Справочник REST API</h1>
+<p id="quick"><a href="#methods">Методы</a> · <a href="#schemas">Схемы</a> · <a href="#examples">Примеры</a> · <a href="#errors">Ошибки</a></p>
+<p>Для Android-клиента предусмотрено 77 операций в 14 разделах. Схемы описывают 62 типа данных для запросов и ответов. Справочник работает без сети. <a href="openapi.json">Контракт OpenAPI 3.0.0</a> можно импортировать в редактор API или генератор клиента.</p>
+<h2 id="connection">Подключение и формат запросов</h2>
+<p>Локальный сервер принимает запросы на <code>http://127.0.0.1:3000</code>. Для доступа с Android тот же адрес работает с перенаправлением порта через ADB. В пути каждого метода уже указан префикс <code>/api/v1</code>. При запущенном сервере в режиме разработки доступны Swagger UI по пути <code>/api/docs</code> и схема по пути <code>/api/openapi.json</code>.</p>
+<table><thead><tr><th>Данные</th><th>Как передавать</th></tr></thead><tbody><tr><td>Тело запроса</td><td><code>Content-Type: application/json</code>. Для загрузки вложения нужен <code>multipart/form-data</code> с границей частей, которую формирует клиент</td></tr><tr><td>Путь</td><td>Заменить <code>{id}</code>, <code>{groupId}</code>, <code>{parentId}</code>, <code>{userId}</code> на UUID соответствующих ресурсов. Для <code>{date}</code> указать исходную дату занятия</td></tr><tr><td>Дата и время</td><td>Календарная дата <code>YYYY-MM-DD</code>, локальное время <code>HH:mm</code>. Для дедлайна нужен ISO 8601 с <code>Z</code> или явным смещением</td></tr><tr><td>Страницы</td><td>Для методов с <code>page</code> и <code>limit</code> по умолчанию выдаются первые 100 записей. Допустимы страницы 1–10 000 и от 1 до 100 строк на странице. <code>items</code> содержит текущую страницу, <code>total</code> — общее число найденных записей</td></tr><tr><td>Изменение записи</td><td>Для <code>PATCH</code> передать все обязательные поля соответствующей входной схемы. Сервер отклоняет неизвестные поля</td></tr><tr><td>Ответ</td><td>JSON с данными, пустой ответ <code>204</code> или поток байтов при скачивании. Заголовок <code>x-request-id</code> связывает запрос с журналом API</td></tr></tbody></table>
+<h2 id="session">Сессия и права</h2>
+<p>Шесть методов доступны без входа. Это две проверки сервиса, регистрация, вход, запрос письма и установка нового пароля. Остальные 71 метод требуют заголовок <code>Authorization: Bearer &lt;token&gt;</code>. Сервер выдаёт токен при входе на 30 дней. Приложение хранит его в Expo SecureStore.</p>
+<p>Сервер определяет пользователя по сессии. Для личных данных он проверяет владение, для операций внутри группы — действующее членство в неархивированной группе, роль и при необходимости авторство. Знания UUID недостаточно для доступа. Эти же проверки действуют для вложений.</p>
+<h2 id="examples">Пример обмена от входа до закрытия задания</h2>
+<p>Имена, идентификаторы и даты в примерах условные. Вместо <code>&lt;token&gt;</code> клиент подставляет значение из ответа на вход. Для примера задание создаётся 24 ноября, за день до срока сдачи.</p>
+<h3 id="1--Создать-аккаунт">1. Создать аккаунт</h3>
+<p>Запрос <code>POST /api/v1/auth/register</code> передаёт данные профиля.</p>
+<pre><code>{
+  &quot;email&quot;: &quot;student@example.com&quot;,
+  &quot;password&quot;: &quot;example-password-2026&quot;,
+  &quot;displayName&quot;: &quot;Алексей&quot;,
+  &quot;timeZone&quot;: &quot;Asia/Novosibirsk&quot;
+}</code></pre>
+<p>Ответ <code>200 OK</code> подтверждает создание учётной записи. Приложение выполняет отдельный запрос входа.</p>
+<pre><code>{ &quot;message&quot;: &quot;Аккаунт создан. Можно войти.&quot; }</code></pre>
+<h3 id="2--Получить-сессию">2. Получить сессию</h3>
+<p>В запросе <code>POST /api/v1/auth/login</code> достаточно email и пароля.</p>
+<pre><code>{ &quot;email&quot;: &quot;student@example.com&quot;, &quot;password&quot;: &quot;example-password-2026&quot; }</code></pre>
+<p>Сервер возвращает <code>200 OK</code> с профилем и токеном.</p>
+<pre><code>{
+  &quot;user&quot;: {
+    &quot;id&quot;: &quot;ef0a6fd7-b43d-453d-8467-c503629d7770&quot;,
+    &quot;email&quot;: &quot;student@example.com&quot;,
+    &quot;displayName&quot;: &quot;Алексей&quot;,
+    &quot;timeZone&quot;: &quot;Asia/Novosibirsk&quot;
+  },
+  &quot;token&quot;: &quot;&lt;token&gt;&quot;
+}</code></pre>
+<h3 id="3--Назначить-личный-дедлайн">3. Назначить личный дедлайн</h3>
+<pre><code>POST /api/v1/tasks HTTP/1.1
+Host: 127.0.0.1:3000
+Authorization: Bearer &lt;token&gt;
+Content-Type: application/json
+
+{
+  &quot;title&quot;: &quot;Лабораторная работа № 3&quot;,
+  &quot;description&quot;: &quot;Подготовить SQL-запросы и отчёт&quot;,
+  &quot;dueAt&quot;: &quot;2026-11-25T18:00:00+07:00&quot;,
+  &quot;subjectId&quot;: null
+}</code></pre>
+<p>В ответе <code>200 OK</code> сервер возвращает срок в UTC. В профиле пользователя тот же момент отображается как 18:00.</p>
+<pre><code>{
+  &quot;id&quot;: &quot;cca109a6-0379-4281-90c7-a76ed3fefc29&quot;,
+  &quot;title&quot;: &quot;Лабораторная работа № 3&quot;,
+  &quot;description&quot;: &quot;Подготовить SQL-запросы и отчёт&quot;,
+  &quot;dueAt&quot;: &quot;2026-11-25T11:00:00.000Z&quot;,
+  &quot;deadlineRevision&quot;: 1,
+  &quot;subjectId&quot;: null,
+  &quot;subjectName&quot;: null,
+  &quot;subjectColor&quot;: null,
+  &quot;completedAt&quot;: null,
+  &quot;deadlineAtCompletion&quot;: null,
+  &quot;status&quot;: &quot;OPEN&quot;
+}</code></pre>
+<h3 id="4--Закрыть-задание-и-проверить-прогресс">4. Закрыть задание и проверить прогресс</h3>
+<pre><code>POST /api/v1/tasks/cca109a6-0379-4281-90c7-a76ed3fefc29/complete HTTP/1.1
+Host: 127.0.0.1:3000
+Authorization: Bearer &lt;token&gt;</code></pre>
+<p>При завершении в 17:30 по Новосибирску сервер возвращает <code>200 OK</code> и обновлённый <code><a href="#TaskDto">TaskDto</a></code>. Поле <code>completedAt</code> равно <code>2026-11-25T10:30:00.000Z</code>, <code>deadlineAtCompletion</code> равно <code>2026-11-25T11:00:00.000Z</code>, статус — <code>COMPLETED_ON_TIME</code>. Повторный вызов для уже закрытого задания не создаёт второе событие.</p>
+<p>Если у пользователя только это задание, запрос <code>GET /api/v1/statistics/me</code> с тем же токеном возвращает <code>200 OK</code> и следующую статистику.</p>
+<pre><code>{
+  &quot;total&quot;: 1,
+  &quot;open&quot;: 0,
+  &quot;completedOnTime&quot;: 1,
+  &quot;completedLate&quot;: 0,
+  &quot;overdue&quot;: 0,
+  &quot;completionRate&quot;: 100
+}</code></pre>
+<h2 id="errors">Ошибки и действия клиента</h2>
+<p>Если обычный участник группы пытается закрыть общее задание другого автора, сервер возвращает <code>403 Forbidden</code>. Поле <code>error.requestId</code> позволяет найти запрос в журнале.</p>
+<pre><code>{
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;FORBIDDEN&quot;,
+    &quot;message&quot;: &quot;Недостаточно прав для этого задания.&quot;,
+    &quot;requestId&quot;: &quot;19ea2041-4784-4193-8db7-282f0ba3eba6&quot;
+  }
+}</code></pre>
+<table><thead><tr><th>HTTP</th><th>Когда возникает</th><th>Что сделать</th></tr></thead><tbody><tr><td>400</td><td>Неверное поле, лишний параметр или недопустимая дата</td><td>Исправить запрос по сообщению сервера</td></tr><tr><td>401</td><td>Неверные учётные данные, отсутствующая или истёкшая сессия</td><td>Проверить логин и пароль или войти заново</td></tr><tr><td>403</td><td>Недостаточно прав для действия</td><td>Проверить роль и автора публикации</td></tr><tr><td>404</td><td>Ресурс отсутствует или скрыт, приглашение недоступно</td><td>Обновить список или запросить новое приглашение</td></tr><tr><td>409</td><td>Занятый email, связанная запись или конфликт владения</td><td>Устранить конфликт перед повтором</td></tr><tr><td>413</td><td>Превышен допустимый размер файла</td><td>Выбрать файл до 10 МиБ</td></tr><tr><td>415</td><td>Содержимое файла не соответствует допустимым форматам</td><td>Выбрать поддерживаемый формат</td></tr><tr><td>429</td><td>Превышена частота обращений</td><td>Дождаться окончания окна ограничений</td></tr><tr><td>500</td><td>Внутренняя ошибка</td><td>Сохранить идентификатор запроса и проверить результат операции</td></tr><tr><td>503</td><td>Недоступность зависимости, хранилища или доставки FCM</td><td>Проверить готовность нужной службы и повторить запрос позже</td></tr></tbody></table>
+<p>Таблицы ответов отдельных методов перечисляют коды, объявленные в OpenAPI. Проверки сессии, валидация и сервисы могут дополнительно вернуть перечисленные выше ошибки. После сетевого сбоя при создании задания сначала обновите список. Повторный <code>POST</code> может создать дубликат.</p>
+<h2 id="methods">Каталог методов</h2>
+<div class="index"><a href="#group-1" class="jump">Состояние сервиса<small>2</small></a><a href="#group-2" class="jump">Учётная запись<small>6</small></a><a href="#group-3" class="jump">Профиль<small>1</small></a><a href="#group-4" class="jump">Предметы<small>4</small></a><a href="#group-5" class="jump">Преподаватели<small>4</small></a><a href="#group-6" class="jump">Расписание<small>7</small></a><a href="#group-7" class="jump">Семестры<small>4</small></a><a href="#group-8" class="jump">Личные задания<small>8</small></a><a href="#group-9" class="jump">Статистика<small>1</small></a><a href="#group-10" class="jump">Групповые задания<small>10</small></a><a href="#group-11" class="jump">Группы и права<small>16</small></a><a href="#group-12" class="jump">Вложения<small>4</small></a><a href="#group-13" class="jump">Материалы групп<small>4</small></a><a href="#group-14" class="jump">Напоминания<small>6</small></a></div>
+<section><h2 id="group-1">Состояние сервиса <span class="docno">/ 2</span></h2><article id="getLiveness" data-category="Состояние сервиса"><h3><span class="verb get">GET</span> <a href="#getLiveness">/api/v1/health/live</a></h3>
+<p>Проверить, отвечает ли API.</p>
+<p><strong>Права доступа.</strong> Без сессии.</p>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#HealthDto">HealthDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">getLiveness</div></article><article id="getReadiness" data-category="Состояние сервиса"><h3><span class="verb get">GET</span> <a href="#getReadiness">/api/v1/health/ready</a></h3>
+<p>Проверить доступ к БД, очереди, хранилищу и SMTP.</p>
+<p><strong>Права доступа.</strong> Без сессии.</p>
+<p>Сервер проверяет подключение к PostgreSQL, доступ к таблице очередей pg-boss, объектному хранилищу и почте. При сбое любой из этих проверок возвращается <code>503</code>.</p>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#HealthDto">HealthDto</a></code></td></tr><tr><td>503</td><td><code>application/json</code></td><td><code><a href="#ApiErrorDto">ApiErrorDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">getReadiness</div></article></section><section><h2 id="group-2">Учётная запись <span class="docno">/ 6</span></h2><article id="AuthController_register" data-category="Учётная запись"><h3><span class="verb post">POST</span> <a href="#AuthController_register">/api/v1/auth/register</a></h3>
+<p>Создать учётную запись.</p>
+<p><strong>Права доступа.</strong> Без сессии.</p>
+<p>Email длиной до 254 символов служит логином. Имя должно содержать 2–80 символов, пароль — 12–128. Укажите существующий часовой пояс IANA. Повторная регистрация с тем же email даёт <code>409</code>.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#RegisterDto">RegisterDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#MessageDto">MessageDto</a></code></td></tr><tr><td>400</td><td><code>application/json</code></td><td><code><a href="#ApiErrorDto">ApiErrorDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">AuthController_register</div></article><article id="AuthController_login" data-category="Учётная запись"><h3><span class="verb post">POST</span> <a href="#AuthController_login">/api/v1/auth/login</a></h3>
+<p>Войти и получить токен.</p>
+<p><strong>Права доступа.</strong> Без сессии.</p>
+<p>За 15 минут доступно до 10 попыток входа с одного IP для конкретного email. Регистрация и запрос письма имеют отдельные лимиты по 5 для пары IP и email. Сброс пароля ограничен 5 запросами с IP. Общий предел этих четырёх операций — 100 обращений с IP за тот же интервал.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#LoginDto">LoginDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#LoginResponseDto">LoginResponseDto</a></code></td></tr><tr><td>400</td><td><code>application/json</code></td><td><code><a href="#ApiErrorDto">ApiErrorDto</a></code></td></tr><tr><td>401</td><td><code>application/json</code></td><td><code><a href="#ApiErrorDto">ApiErrorDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">AuthController_login</div></article><article id="AuthController_session" data-category="Учётная запись"><h3><span class="verb get">GET</span> <a href="#AuthController_session">/api/v1/auth/session</a></h3>
+<p>Проверить текущую сессию.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>При повторном открытии приложения ответ содержит профиль. Сервер не выдаёт новый токен.</p>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#SessionDto">SessionDto</a></code></td></tr><tr><td>400</td><td><code>application/json</code></td><td><code><a href="#ApiErrorDto">ApiErrorDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">AuthController_session</div></article><article id="AuthController_logout" data-category="Учётная запись"><h3><span class="verb post">POST</span> <a href="#AuthController_logout">/api/v1/auth/logout</a></h3>
+<p>Отозвать текущую сессию.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Другие сессии того же пользователя остаются активными.</p>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#MessageDto">MessageDto</a></code></td></tr><tr><td>400</td><td><code>application/json</code></td><td><code><a href="#ApiErrorDto">ApiErrorDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">AuthController_logout</div></article><article id="AuthController_forgot" data-category="Учётная запись"><h3><span class="verb post">POST</span> <a href="#AuthController_forgot">/api/v1/auth/forgot-password</a></h3>
+<p>Запросить письмо для восстановления пароля.</p>
+<p><strong>Права доступа.</strong> Без сессии.</p>
+<p>Ответ одинаков для зарегистрированного и неизвестного email. Письмо отправляется в фоне.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#EmailDto">EmailDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#MessageDto">MessageDto</a></code></td></tr><tr><td>400</td><td><code>application/json</code></td><td><code><a href="#ApiErrorDto">ApiErrorDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">AuthController_forgot</div></article><article id="AuthController_reset" data-category="Учётная запись"><h3><span class="verb post">POST</span> <a href="#AuthController_reset">/api/v1/auth/reset-password</a></h3>
+<p>Установить новый пароль.</p>
+<p><strong>Права доступа.</strong> Без сессии.</p>
+<p>Одноразовый код из письма действует 30 минут. Успешная смена пароля завершает все сессии аккаунта. Для продолжения нужно снова войти.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#ResetPasswordDto">ResetPasswordDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#MessageDto">MessageDto</a></code></td></tr><tr><td>400</td><td><code>application/json</code></td><td><code><a href="#ApiErrorDto">ApiErrorDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">AuthController_reset</div></article></section><section><h2 id="group-3">Профиль <span class="docno">/ 1</span></h2><article id="UsersController_update" data-category="Профиль"><h3><span class="verb patch">PATCH</span> <a href="#UsersController_update">/api/v1/users/me</a></h3>
+<p>Обновить имя и часовой пояс.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>В запросе обязательны и имя, и часовой пояс. Пересчёт отображаемого времени не меняет момент дедлайна.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#ProfileDto">ProfileDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#UserDto">UserDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">UsersController_update</div></article></section><section><h2 id="group-4">Предметы <span class="docno">/ 4</span></h2><article id="SubjectsController_list" data-category="Предметы"><h3><span class="verb get">GET</span> <a href="#SubjectsController_list">/api/v1/subjects</a></h3>
+<p>Получить список личных предметов.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>page</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. По умолчанию 1</td></tr><tr><td><code>limit</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. Максимум 100. По умолчанию 100</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#SubjectsPageDto">SubjectsPageDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">SubjectsController_list</div></article><article id="SubjectsController_create" data-category="Предметы"><h3><span class="verb post">POST</span> <a href="#SubjectsController_create">/api/v1/subjects</a></h3>
+<p>Добавить предмет.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Название содержит 1–100 символов. Цвет передаётся в формате <code>#RRGGBB</code>.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#SubjectInputDto">SubjectInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#SubjectDto">SubjectDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">SubjectsController_create</div></article><article id="SubjectsController_update" data-category="Предметы"><h3><span class="verb patch">PATCH</span> <a href="#SubjectsController_update">/api/v1/subjects/{id}</a></h3>
+<p>Изменить название и цвет предмета.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#SubjectInputDto">SubjectInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#SubjectDto">SubjectDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">SubjectsController_update</div></article><article id="SubjectsController_remove" data-category="Предметы"><h3><span class="verb delete">DELETE</span> <a href="#SubjectsController_remove">/api/v1/subjects/{id}</a></h3>
+<p>Удалить предмет.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>При наличии пары с этим предметом сервер вернёт <code>409</code>. После успешного удаления задания останутся без привязки к предмету.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">SubjectsController_remove</div></article></section><section><h2 id="group-5">Преподаватели <span class="docno">/ 4</span></h2><article id="TeachersController_list" data-category="Преподаватели"><h3><span class="verb get">GET</span> <a href="#TeachersController_list">/api/v1/teachers</a></h3>
+<p>Получить список преподавателей.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>page</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. По умолчанию 1</td></tr><tr><td><code>limit</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. Максимум 100. По умолчанию 100</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#TeachersPageDto">TeachersPageDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">TeachersController_list</div></article><article id="TeachersController_create" data-category="Преподаватели"><h3><span class="verb post">POST</span> <a href="#TeachersController_create">/api/v1/teachers</a></h3>
+<p>Добавить преподавателя в справочник.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Имя содержит 1–100 символов. Email ограничен 254 символами, телефон — 80, заметки — 1000.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#TeacherInputDto">TeacherInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#TeacherDto">TeacherDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">TeachersController_create</div></article><article id="TeachersController_update" data-category="Преподаватели"><h3><span class="verb patch">PATCH</span> <a href="#TeachersController_update">/api/v1/teachers/{id}</a></h3>
+<p>Изменить данные преподавателя.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#TeacherInputDto">TeacherInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#TeacherDto">TeacherDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">TeachersController_update</div></article><article id="TeachersController_remove" data-category="Преподаватели"><h3><span class="verb delete">DELETE</span> <a href="#TeachersController_remove">/api/v1/teachers/{id}</a></h3>
+<p>Удалить преподавателя из справочника.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Занятия сохраняются, ссылка на преподавателя сбрасывается.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">TeachersController_remove</div></article></section><section><h2 id="group-6">Расписание <span class="docno">/ 7</span></h2><article id="ScheduleController_list" data-category="Расписание"><h3><span class="verb get">GET</span> <a href="#ScheduleController_list">/api/v1/schedule/entries</a></h3>
+<p>Получить список шаблонов пар.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>page</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. По умолчанию 1</td></tr><tr><td><code>limit</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. Максимум 100. По умолчанию 100</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#EntriesPageDto">EntriesPageDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">ScheduleController_list</div></article><article id="ScheduleController_create" data-category="Расписание"><h3><span class="verb post">POST</span> <a href="#ScheduleController_create">/api/v1/schedule/entries</a></h3>
+<p>Создать шаблон пары.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>День недели задаётся числом 1–7 от понедельника. Пара начинается и заканчивается в течение одних суток по часовому поясу семестра. Время окончания должно быть позже начала.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#EntryInputDto">EntryInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#EntryDto">EntryDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">ScheduleController_create</div></article><article id="ScheduleController_update" data-category="Расписание"><h3><span class="verb patch">PATCH</span> <a href="#ScheduleController_update">/api/v1/schedule/entries/{id}</a></h3>
+<p>Изменить повторяющееся занятие.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Изменение серии удаляет записанные исключения этого шаблона, включая прежние переносы и отмены.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#EntryInputDto">EntryInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#EntryDto">EntryDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">ScheduleController_update</div></article><article id="ScheduleController_remove" data-category="Расписание"><h3><span class="verb delete">DELETE</span> <a href="#ScheduleController_remove">/api/v1/schedule/entries/{id}</a></h3>
+<p>Удалить шаблон пары.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">ScheduleController_remove</div></article><article id="ScheduleController_occurrences" data-category="Расписание"><h3><span class="verb get">GET</span> <a href="#ScheduleController_occurrences">/api/v1/schedule/occurrences</a></h3>
+<p>Получить расписание за период.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Период включает обе границы и занимает до 62 дней. Например, <code>?from=2026-11-23&amp;to=2026-11-29</code> возвращает неделю в часовом поясе профиля.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>from</code></td><td>query</td><td>Да</td><td><code>string / date</code></td><td>—</td></tr><tr><td><code>to</code></td><td>query</td><td>Да</td><td><code>string / date</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#OccurrencesDto">OccurrencesDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">ScheduleController_occurrences</div></article><article id="ScheduleController_exception" data-category="Расписание"><h3><span class="verb put">PUT</span> <a href="#ScheduleController_exception">/api/v1/schedule/entries/{id}/exceptions/{date}</a></h3>
+<p>Отменить или перенести одно занятие.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>В пути указывают дату по исходному шаблону. Для отмены передайте <code>{&quot;cancelled&quot;:true}</code>. Перенос в пределах семестра требует новой даты и обоих значений времени, например <code>{&quot;cancelled&quot;:false,&quot;replacementDate&quot;:&quot;2026-11-26&quot;,&quot;startTime&quot;:&quot;11:00&quot;,&quot;endTime&quot;:&quot;12:30&quot;}</code>.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>date</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#ExceptionInputDto">ExceptionInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">ScheduleController_exception</div></article><article id="ScheduleController_restore" data-category="Расписание"><h3><span class="verb delete">DELETE</span> <a href="#ScheduleController_restore">/api/v1/schedule/entries/{id}/exceptions/{date}</a></h3>
+<p>Восстановить исходное занятие.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>date</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">ScheduleController_restore</div></article></section><section><h2 id="group-7">Семестры <span class="docno">/ 4</span></h2><article id="SemestersController_list" data-category="Семестры"><h3><span class="verb get">GET</span> <a href="#SemestersController_list">/api/v1/semesters</a></h3>
+<p>Получить список семестров.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>page</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. По умолчанию 1</td></tr><tr><td><code>limit</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. Максимум 100. По умолчанию 100</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#SemestersPageDto">SemestersPageDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">SemestersController_list</div></article><article id="SemestersController_create" data-category="Семестры"><h3><span class="verb post">POST</span> <a href="#SemestersController_create">/api/v1/semesters</a></h3>
+<p>Добавить семестр.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Семестр длится от 1 до 367 дней включительно. <code>weekStartDate</code> — понедельник первой недели, совпадающий с началом семестра или предшествующий ему.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#SemesterInputDto">SemesterInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#SemesterDto">SemesterDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">SemestersController_create</div></article><article id="SemestersController_update" data-category="Семестры"><h3><span class="verb patch">PATCH</span> <a href="#SemestersController_update">/api/v1/semesters/{id}</a></h3>
+<p>Изменить параметры семестра.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#SemesterInputDto">SemesterInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#SemesterDto">SemesterDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">SemestersController_update</div></article><article id="SemestersController_remove" data-category="Семестры"><h3><span class="verb delete">DELETE</span> <a href="#SemestersController_remove">/api/v1/semesters/{id}</a></h3>
+<p>Удалить семестр вместе с занятиями.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">SemestersController_remove</div></article></section><section><h2 id="group-8">Личные задания <span class="docno">/ 8</span></h2><article id="TasksController_list" data-category="Личные задания"><h3><span class="verb get">GET</span> <a href="#TasksController_list">/api/v1/tasks</a></h3>
+<p>Получить список личных заданий.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Фильтр <code>OPEN</code> включает все незакрытые задания, в том числе просроченные. Для показа только просроченных передайте <code>OVERDUE</code>.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>page</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. По умолчанию 1</td></tr><tr><td><code>limit</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. Максимум 100. По умолчанию 100</td></tr><tr><td><code>status</code></td><td>query</td><td>Нет</td><td><code>string</code></td><td>По умолчанию &quot;OPEN&quot;. <code>ALL</code> / <code>OPEN</code> / <code>COMPLETED</code> / <code>OVERDUE</code></td></tr><tr><td><code>subjectId</code></td><td>query</td><td>Нет</td><td><code>string / uuid</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#TasksPageDto">TasksPageDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">TasksController_list</div></article><article id="TasksController_create" data-category="Личные задания"><h3><span class="verb post">POST</span> <a href="#TasksController_create">/api/v1/tasks</a></h3>
+<p>Создать личное задание.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Название занимает 1–200 символов. Описание обязательно, но может быть пустой строкой, максимум 5000 символов.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#TaskInputDto">TaskInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#TaskDto">TaskDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">TasksController_create</div></article><article id="TasksController_get" data-category="Личные задания"><h3><span class="verb get">GET</span> <a href="#TasksController_get">/api/v1/tasks/{id}</a></h3>
+<p>Открыть личное задание.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#TaskDto">TaskDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">TasksController_get</div></article><article id="TasksController_update" data-category="Личные задания"><h3><span class="verb patch">PATCH</span> <a href="#TasksController_update">/api/v1/tasks/{id}</a></h3>
+<p>Изменить личное задание.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>При изменении срока увеличивается <code>deadlineRevision</code>. Перенос дедлайна уже закрытого задания не меняет его результат.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#TaskInputDto">TaskInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#TaskDto">TaskDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">TasksController_update</div></article><article id="TasksController_remove" data-category="Личные задания"><h3><span class="verb delete">DELETE</span> <a href="#TasksController_remove">/api/v1/tasks/{id}</a></h3>
+<p>Удалить задание и историю выполнения.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">TasksController_remove</div></article><article id="TasksController_complete" data-category="Личные задания"><h3><span class="verb post">POST</span> <a href="#TasksController_complete">/api/v1/tasks/{id}/complete</a></h3>
+<p>Отметить личное задание выполненным.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Сервер сохраняет момент выполнения и действовавший срок. Если эти значения совпадают, задание выполнено вовремя.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#TaskDto">TaskDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">TasksController_complete</div></article><article id="TasksController_reopen" data-category="Личные задания"><h3><span class="verb post">POST</span> <a href="#TasksController_reopen">/api/v1/tasks/{id}/reopen</a></h3>
+<p>Вернуть личное задание в работу.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Сервер снимает действующую отметку, оставляя предыдущие события в истории.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#TaskDto">TaskDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">TasksController_reopen</div></article><article id="TasksController_history" data-category="Личные задания"><h3><span class="verb get">GET</span> <a href="#TasksController_history">/api/v1/tasks/{id}/history</a></h3>
+<p>Посмотреть историю выполнения.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#TaskHistoryDto">TaskHistoryDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">TasksController_history</div></article></section><section><h2 id="group-9">Статистика <span class="docno">/ 1</span></h2><article id="StatisticsController_statistics" data-category="Статистика"><h3><span class="verb get">GET</span> <a href="#StatisticsController_statistics">/api/v1/statistics/me</a></h3>
+<p>Получить личную статистику.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Учитываются личные задания и индивидуальные задания групп, где пользователь состоит сейчас. <code>overdue</code> входит в <code>open</code>. <code>completionRate</code> — округлённый процент завершённых заданий, для пустого списка равен нулю.</p>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#StatisticsDto">StatisticsDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">StatisticsController_statistics</div></article></section><section><h2 id="group-10">Групповые задания <span class="docno">/ 10</span></h2><article id="AccessibleGroupTasksController_list" data-category="Групповые задания"><h3><span class="verb get">GET</span> <a href="#AccessibleGroupTasksController_list">/api/v1/groups/tasks</a></h3>
+<p>Получить задания доступных групп.</p>
+<p><strong>Права доступа.</strong> Пользователь видит данные групп, в которых состоит.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>page</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. По умолчанию 1</td></tr><tr><td><code>limit</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. Максимум 100. По умолчанию 100</td></tr><tr><td><code>status</code></td><td>query</td><td>Нет</td><td><code>string</code></td><td>По умолчанию &quot;OPEN&quot;. <code>ALL</code> / <code>OPEN</code> / <code>COMPLETED</code> / <code>OVERDUE</code></td></tr><tr><td><code>mode</code></td><td>query</td><td>Нет</td><td><code>string</code></td><td><code>INDIVIDUAL</code> / <code>SHARED</code></td></tr><tr><td><code>groupId</code></td><td>query</td><td>Нет</td><td><code>string / uuid</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupTasksPageDto">GroupTasksPageDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">AccessibleGroupTasksController_list</div></article><article id="GroupTasksController_list" data-category="Групповые задания"><h3><span class="verb get">GET</span> <a href="#GroupTasksController_list">/api/v1/groups/{groupId}/tasks</a></h3>
+<p>Получить список заданий группы.</p>
+<p><strong>Права доступа.</strong> Действующий участник неархивированной группы.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>page</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. По умолчанию 1</td></tr><tr><td><code>limit</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. Максимум 100. По умолчанию 100</td></tr><tr><td><code>status</code></td><td>query</td><td>Нет</td><td><code>string</code></td><td>По умолчанию &quot;OPEN&quot;. <code>ALL</code> / <code>OPEN</code> / <code>COMPLETED</code> / <code>OVERDUE</code></td></tr><tr><td><code>mode</code></td><td>query</td><td>Нет</td><td><code>string</code></td><td><code>INDIVIDUAL</code> / <code>SHARED</code></td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupTasksPageDto">GroupTasksPageDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupTasksController_list</div></article><article id="GroupTasksController_create" data-category="Групповые задания"><h3><span class="verb post">POST</span> <a href="#GroupTasksController_create">/api/v1/groups/{groupId}/tasks</a></h3>
+<p>Опубликовать групповое задание.</p>
+<p><strong>Права доступа.</strong> Действующий участник неархивированной группы.</p>
+<p>Вместе с <code>title</code>, <code>description</code> и <code>dueAt</code> передайте <code>mode</code>. Для <code>INDIVIDUAL</code> каждый участник выполняет задание сам. Для <code>SHARED</code> у группы один результат.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#NewGroupTaskInputDto">NewGroupTaskInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>201</td><td><code>application/json</code></td><td><code><a href="#GroupTaskDto">GroupTaskDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupTasksController_create</div></article><article id="GroupTasksController_get" data-category="Групповые задания"><h3><span class="verb get">GET</span> <a href="#GroupTasksController_get">/api/v1/groups/{groupId}/tasks/{id}</a></h3>
+<p>Открыть групповое задание.</p>
+<p><strong>Права доступа.</strong> Действующий участник неархивированной группы.</p>
+<p>Доступность действий в интерфейсе определяют <code>canEdit</code>, <code>canDelete</code>, <code>canComplete</code>. Сервер повторяет проверку при каждой операции.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupTaskDto">GroupTaskDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupTasksController_get</div></article><article id="GroupTasksController_update" data-category="Групповые задания"><h3><span class="verb patch">PATCH</span> <a href="#GroupTasksController_update">/api/v1/groups/{groupId}/tasks/{id}</a></h3>
+<p>Изменить групповое задание.</p>
+<p><strong>Права доступа.</strong> Действующий участник и автор публикации.</p>
+<p>Изменить можно название, описание и срок. Режим выполнения определяется при создании.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#GroupTaskInputDto">GroupTaskInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupTaskDto">GroupTaskDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupTasksController_update</div></article><article id="GroupTasksController_remove" data-category="Групповые задания"><h3><span class="verb delete">DELETE</span> <a href="#GroupTasksController_remove">/api/v1/groups/{groupId}/tasks/{id}</a></h3>
+<p>Удалить групповое задание.</p>
+<p><strong>Права доступа.</strong> Действующий автор, модератор или владелец.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupTasksController_remove</div></article><article id="GroupTasksController_complete" data-category="Групповые задания"><h3><span class="verb post">POST</span> <a href="#GroupTasksController_complete">/api/v1/groups/{groupId}/tasks/{id}/complete</a></h3>
+<p>Отметить групповое задание выполненным.</p>
+<p><strong>Права доступа.</strong> В режиме <code>INDIVIDUAL</code> каждый меняет только свою отметку. В режиме <code>SHARED</code> действие разрешено автору, модератору и владельцу при действующем членстве.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupTaskDto">GroupTaskDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupTasksController_complete</div></article><article id="GroupTasksController_reopen" data-category="Групповые задания"><h3><span class="verb post">POST</span> <a href="#GroupTasksController_reopen">/api/v1/groups/{groupId}/tasks/{id}/reopen</a></h3>
+<p>Вернуть групповое задание в работу.</p>
+<p><strong>Права доступа.</strong> В режиме <code>INDIVIDUAL</code> каждый меняет только свою отметку. В режиме <code>SHARED</code> действие разрешено автору, модератору и владельцу при действующем членстве.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupTaskDto">GroupTaskDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupTasksController_reopen</div></article><article id="GroupTasksController_history" data-category="Групповые задания"><h3><span class="verb get">GET</span> <a href="#GroupTasksController_history">/api/v1/groups/{groupId}/tasks/{id}/history</a></h3>
+<p>Получить историю выполнения группового задания.</p>
+<p><strong>Права доступа.</strong> Действующий участник. Для <code>INDIVIDUAL</code> видна только своя история.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>page</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. По умолчанию 1</td></tr><tr><td><code>limit</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. Максимум 100. По умолчанию 100</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupTaskHistoryDto">GroupTaskHistoryDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupTasksController_history</div></article><article id="GroupTasksController_statistics" data-category="Групповые задания"><h3><span class="verb get">GET</span> <a href="#GroupTasksController_statistics">/api/v1/groups/{groupId}/statistics</a></h3>
+<p>Получить статистику общих заданий группы.</p>
+<p><strong>Права доступа.</strong> Действующий участник неархивированной группы.</p>
+<p>В расчёт входят только задания данной группы с режимом <code>SHARED</code>.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#StatisticsDto">StatisticsDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupTasksController_statistics</div></article></section><section><h2 id="group-11">Группы и права <span class="docno">/ 16</span></h2><article id="GroupsController_list" data-category="Группы и права"><h3><span class="verb get">GET</span> <a href="#GroupsController_list">/api/v1/groups</a></h3>
+<p>Получить список своих групп.</p>
+<p><strong>Права доступа.</strong> Пользователь видит данные групп, в которых состоит.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>page</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. По умолчанию 1</td></tr><tr><td><code>limit</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. Максимум 100. По умолчанию 100</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupsPageDto">GroupsPageDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_list</div></article><article id="GroupsController_create" data-category="Группы и права"><h3><span class="verb post">POST</span> <a href="#GroupsController_create">/api/v1/groups</a></h3>
+<p>Создать группу.</p>
+<p><strong>Права доступа.</strong> Любой пользователь с действующей сессией.</p>
+<p>Создатель становится владельцем. Название и предмет занимают по 1–100 символов, описание — до 1000.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#GroupInputDto">GroupInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>201</td><td><code>application/json</code></td><td><code><a href="#GroupDto">GroupDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_create</div></article><article id="GroupsController_join" data-category="Группы и права"><h3><span class="verb post">POST</span> <a href="#GroupsController_join">/api/v1/groups/join</a></h3>
+<p>Вступить в группу по коду.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией и доступным приглашением.</p>
+<p>Код содержит 20 символов. Если приглашение отозвано или истекло либо пользователь заблокирован, сервер отвечает <code>404</code>. Лимит составляет 30 попыток за 15 минут на пользователя.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#GroupJoinInputDto">GroupJoinInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupDto">GroupDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_join</div></article><article id="GroupsController_get" data-category="Группы и права"><h3><span class="verb get">GET</span> <a href="#GroupsController_get">/api/v1/groups/{groupId}</a></h3>
+<p>Открыть карточку группы.</p>
+<p><strong>Права доступа.</strong> Действующий участник неархивированной группы.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupDto">GroupDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_get</div></article><article id="GroupsController_update" data-category="Группы и права"><h3><span class="verb patch">PATCH</span> <a href="#GroupsController_update">/api/v1/groups/{groupId}</a></h3>
+<p>Изменить сведения о группе.</p>
+<p><strong>Права доступа.</strong> Владелец группы.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#GroupInputDto">GroupInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupDto">GroupDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_update</div></article><article id="GroupsController_archive" data-category="Группы и права"><h3><span class="verb delete">DELETE</span> <a href="#GroupsController_archive">/api/v1/groups/{groupId}</a></h3>
+<p>Архивировать группу.</p>
+<p><strong>Права доступа.</strong> Владелец группы.</p>
+<p>Также отзываются приглашения. Группа перестаёт отображаться у участников.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_archive</div></article><article id="GroupsController_linkSubject" data-category="Группы и права"><h3><span class="verb put">PUT</span> <a href="#GroupsController_linkSubject">/api/v1/groups/{groupId}/subject</a></h3>
+<p>Связать группу с личным предметом или снять связь.</p>
+<p><strong>Права доступа.</strong> Действующий участник неархивированной группы.</p>
+<p>Передайте идентификатор своего предмета или <code>null</code> для удаления привязки. Настройка не меняет справочники других участников.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#GroupSubjectInputDto">GroupSubjectInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupDto">GroupDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_linkSubject</div></article><article id="GroupsController_members" data-category="Группы и права"><h3><span class="verb get">GET</span> <a href="#GroupsController_members">/api/v1/groups/{groupId}/members</a></h3>
+<p>Получить список участников.</p>
+<p><strong>Права доступа.</strong> Действующий участник. Список заблокированных видит только владелец.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>page</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. По умолчанию 1</td></tr><tr><td><code>limit</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. Максимум 100. По умолчанию 100</td></tr><tr><td><code>status</code></td><td>query</td><td>Нет</td><td><code>string</code></td><td>По умолчанию &quot;ACTIVE&quot;. <code>ACTIVE</code> / <code>BLOCKED</code></td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupMembersPageDto">GroupMembersPageDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_members</div></article><article id="GroupsController_setRole" data-category="Группы и права"><h3><span class="verb patch">PATCH</span> <a href="#GroupsController_setRole">/api/v1/groups/{groupId}/members/{userId}</a></h3>
+<p>Назначить или снять роль модератора.</p>
+<p><strong>Права доступа.</strong> Владелец группы.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>userId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#GroupRoleInputDto">GroupRoleInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_setRole</div></article><article id="GroupsController_removeMember" data-category="Группы и права"><h3><span class="verb delete">DELETE</span> <a href="#GroupsController_removeMember">/api/v1/groups/{groupId}/members/{userId}</a></h3>
+<p>Исключить участника и запретить повторное вступление.</p>
+<p><strong>Права доступа.</strong> Модератор может исключить обычного участника, владелец — участника или модератора.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>userId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_removeMember</div></article><article id="GroupsController_unblock" data-category="Группы и права"><h3><span class="verb post">POST</span> <a href="#GroupsController_unblock">/api/v1/groups/{groupId}/members/{userId}/unblock</a></h3>
+<p>Снять запрет на вступление.</p>
+<p><strong>Права доступа.</strong> Владелец группы.</p>
+<p>Разблокировка разрешает новое вступление по приглашению. Членство автоматически не восстанавливается.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>userId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_unblock</div></article><article id="GroupsController_leave" data-category="Группы и права"><h3><span class="verb post">POST</span> <a href="#GroupsController_leave">/api/v1/groups/{groupId}/leave</a></h3>
+<p>Выйти из группы.</p>
+<p><strong>Права доступа.</strong> Участник или модератор. Владелец должен предварительно передать права, иначе сервер вернёт <code>409</code>.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_leave</div></article><article id="GroupsController_transfer" data-category="Группы и права"><h3><span class="verb post">POST</span> <a href="#GroupsController_transfer">/api/v1/groups/{groupId}/transfer-ownership</a></h3>
+<p>Передать владение группой.</p>
+<p><strong>Права доступа.</strong> Владелец группы.</p>
+<p>Новым владельцем становится другой действующий участник. Прежний владелец получает роль модератора.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#TransferGroupInputDto">TransferGroupInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupDto">GroupDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_transfer</div></article><article id="GroupsController_invitations" data-category="Группы и права"><h3><span class="verb get">GET</span> <a href="#GroupsController_invitations">/api/v1/groups/{groupId}/invitations</a></h3>
+<p>Получить список неотозванных приглашений с неистёкшим сроком.</p>
+<p><strong>Права доступа.</strong> Владелец или модератор группы.</p>
+<p>Учитывайте <code>uses</code> и <code>maxUses</code> при оценке доступности. В этом списке нет секретных кодов.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>page</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. По умолчанию 1</td></tr><tr><td><code>limit</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. Максимум 100. По умолчанию 100</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupInvitationsPageDto">GroupInvitationsPageDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_invitations</div></article><article id="GroupsController_invite" data-category="Группы и права"><h3><span class="verb post">POST</span> <a href="#GroupsController_invite">/api/v1/groups/{groupId}/invitations</a></h3>
+<p>Выпустить приглашение.</p>
+<p><strong>Права доступа.</strong> Владелец или модератор группы.</p>
+<p>Срок действия составляет 1–720 часов, число вступлений — 1–250. Сервер возвращает открытый код и ссылку только при создании.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#GroupInvitationInputDto">GroupInvitationInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>201</td><td><code>application/json</code></td><td><code><a href="#NewGroupInvitationDto">NewGroupInvitationDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_invite</div></article><article id="GroupsController_revoke" data-category="Группы и права"><h3><span class="verb delete">DELETE</span> <a href="#GroupsController_revoke">/api/v1/groups/{groupId}/invitations/{id}</a></h3>
+<p>Отозвать приглашение.</p>
+<p><strong>Права доступа.</strong> Владелец группы вправе отозвать любое приглашение, модератор — только своё.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupsController_revoke</div></article></section><section><h2 id="group-12">Вложения <span class="docno">/ 4</span></h2><article id="FilesController_list" data-category="Вложения"><h3><span class="verb get">GET</span> <a href="#FilesController_list">/api/v1/files/targets/{kind}/{parentId}</a></h3>
+<p>Получить список готовых вложений.</p>
+<p><strong>Права доступа.</strong> Владелец личного задания или действующий участник группы с доступом к публикации.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>kind</code></td><td>path</td><td>Да</td><td><code>string</code></td><td><code>task</code> / <code>group-task</code> / <code>material</code></td></tr><tr><td><code>parentId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#AttachmentsDto">AttachmentsDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">FilesController_list</div></article><article id="FilesController_upload" data-category="Вложения"><h3><span class="verb post">POST</span> <a href="#FilesController_upload">/api/v1/files/targets/{kind}/{parentId}</a></h3>
+<p>Прикрепить файл к заданию или материалу.</p>
+<p><strong>Права доступа.</strong> Владелец личного задания или автор публикации при действующем членстве в группе.</p>
+<p>Передайте поле <code>file</code> с содержимым и при необходимости имя <code>name</code> длиной до 240 символов. Допускаются PDF, TXT в UTF-8, JPEG, PNG и WebP. Лимиты составляют 10 МиБ на файл, 10 файлов на публикацию и 100 МиБ на загрузившего пользователя.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>kind</code></td><td>path</td><td>Да</td><td><code>string</code></td><td><code>task</code> / <code>group-task</code> / <code>material</code></td></tr><tr><td><code>parentId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>multipart/form-data</code>.</p>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>string / binary</code></td><td>Да</td><td>—</td></tr><tr><td><code>name</code></td><td><code>string</code></td><td>Нет</td><td>Макс. длина 240</td></tr></tbody></table>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>201</td><td><code>application/json</code></td><td><code><a href="#AttachmentDto">AttachmentDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">FilesController_upload</div></article><article id="FilesController_content" data-category="Вложения"><h3><span class="verb get">GET</span> <a href="#FilesController_content">/api/v1/files/{id}/content</a></h3>
+<p>Скачать содержимое вложения.</p>
+<p><strong>Права доступа.</strong> Владелец личного задания или действующий участник группы с доступом к публикации.</p>
+<p>В OpenAPI поток представлен как <code>application/octet-stream</code>. При выдаче сервер устанавливает проверенный MIME-тип файла, имя для скачивания и <code>Cache-Control: private, no-store</code>.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/octet-stream</code></td><td><code>string / binary</code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">FilesController_content</div></article><article id="FilesController_remove" data-category="Вложения"><h3><span class="verb delete">DELETE</span> <a href="#FilesController_remove">/api/v1/files/{id}</a></h3>
+<p>Удалить вложение.</p>
+<p><strong>Права доступа.</strong> Владелец личного задания или автор публикации при действующем членстве в группе.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">FilesController_remove</div></article></section><section><h2 id="group-13">Материалы групп <span class="docno">/ 4</span></h2><article id="GroupMaterialsController_list" data-category="Материалы групп"><h3><span class="verb get">GET</span> <a href="#GroupMaterialsController_list">/api/v1/groups/{groupId}/materials</a></h3>
+<p>Получить список материалов группы.</p>
+<p><strong>Права доступа.</strong> Действующий участник неархивированной группы.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>page</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. По умолчанию 1</td></tr><tr><td><code>limit</code></td><td>query</td><td>Нет</td><td><code>number</code></td><td>Минимум 1. Максимум 100. По умолчанию 100</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupMaterialsPageDto">GroupMaterialsPageDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupMaterialsController_list</div></article><article id="GroupMaterialsController_create" data-category="Материалы групп"><h3><span class="verb post">POST</span> <a href="#GroupMaterialsController_create">/api/v1/groups/{groupId}/materials</a></h3>
+<p>Опубликовать материал.</p>
+<p><strong>Права доступа.</strong> Действующий участник неархивированной группы.</p>
+<p>Заголовок содержит 1–200 символов, поле описания допускает до 10 000. Файлы прикрепляются отдельным запросом с <code>kind=material</code>.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#GroupMaterialInputDto">GroupMaterialInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>201</td><td><code>application/json</code></td><td><code><a href="#GroupMaterialDto">GroupMaterialDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupMaterialsController_create</div></article><article id="GroupMaterialsController_update" data-category="Материалы групп"><h3><span class="verb patch">PATCH</span> <a href="#GroupMaterialsController_update">/api/v1/groups/{groupId}/materials/{id}</a></h3>
+<p>Изменить материал.</p>
+<p><strong>Права доступа.</strong> Действующий участник и автор публикации.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#GroupMaterialInputDto">GroupMaterialInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#GroupMaterialDto">GroupMaterialDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupMaterialsController_update</div></article><article id="GroupMaterialsController_remove" data-category="Материалы групп"><h3><span class="verb delete">DELETE</span> <a href="#GroupMaterialsController_remove">/api/v1/groups/{groupId}/materials/{id}</a></h3>
+<p>Удалить материал.</p>
+<p><strong>Права доступа.</strong> Действующий автор, модератор или владелец.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>groupId</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">GroupMaterialsController_remove</div></article></section><section><h2 id="group-14">Напоминания <span class="docno">/ 6</span></h2><article id="NotificationsController_settings" data-category="Напоминания"><h3><span class="verb get">GET</span> <a href="#NotificationsController_settings">/api/v1/notifications/settings</a></h3>
+<p>Получить настройки напоминаний и доступность FCM.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p><code>androidAvailable</code> показывает доступность внешней доставки для сервера, <code>subscribed</code> — действующие подписки конкретной сессии.</p>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#ReminderSettingsDto">ReminderSettingsDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">NotificationsController_settings</div></article><article id="NotificationsController_changeSettings" data-category="Напоминания"><h3><span class="verb patch">PATCH</span> <a href="#NotificationsController_changeSettings">/api/v1/notifications/settings</a></h3>
+<p>Сохранить настройки напоминаний.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Пример запроса за час до дедлайна — <code>{&quot;enabled&quot;:true,&quot;minutesBefore&quot;:60}</code>. Смещение задаётся целым числом от 1 до 10 080 минут.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#ReminderSettingsInputDto">ReminderSettingsInputDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#ReminderSettingsDto">ReminderSettingsDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">NotificationsController_changeSettings</div></article><article id="NotificationsController_register" data-category="Напоминания"><h3><span class="verb post">POST</span> <a href="#NotificationsController_register">/api/v1/notifications/subscriptions</a></h3>
+<p>Зарегистрировать устройство в текущей сессии.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Нужен токен FCM устройства в <code>address</code> и значение <code>ANDROID</code> в <code>transport</code>. Если FCM не настроен, сервер возвращает <code>503</code>. Чтение входящих работает независимо от FCM.</p>
+<p><strong>Тело запроса.</strong> Формат <code>application/json</code>, схема <code><a href="#RegisterPushDto">RegisterPushDto</a></code>.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">NotificationsController_register</div></article><article id="NotificationsController_unsubscribe" data-category="Напоминания"><h3><span class="verb delete">DELETE</span> <a href="#NotificationsController_unsubscribe">/api/v1/notifications/subscriptions/{transport}</a></h3>
+<p>Отключить подписки Android текущей сессии.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>transport</code></td><td>path</td><td>Да</td><td><code>string</code></td><td><code>ANDROID</code></td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">NotificationsController_unsubscribe</div></article><article id="NotificationsController_inbox" data-category="Напоминания"><h3><span class="verb get">GET</span> <a href="#NotificationsController_inbox">/api/v1/notifications/inbox</a></h3>
+<p>Получить входящие напоминания.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<p>Метод возвращает до 30 последних доступных уведомлений. <code>unreadCount</code> учитывает только непрочитанные среди них.</p>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>200</td><td><code>application/json</code></td><td><code><a href="#NotificationInboxDto">NotificationInboxDto</a></code></td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">NotificationsController_inbox</div></article><article id="NotificationsController_read" data-category="Напоминания"><h3><span class="verb post">POST</span> <a href="#NotificationsController_read">/api/v1/notifications/inbox/{id}/read</a></h3>
+<p>Отметить напоминание прочитанным.</p>
+<p><strong>Права доступа.</strong> Пользователь с действующей сессией, только свои данные.</p>
+<table><thead><tr><th>Параметр</th><th>Где</th><th>Обязателен</th><th>Тип</th><th>Условия</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>Да</td><td><code>string</code></td><td>—</td></tr></tbody></table>
+<p>Запрос без тела.</p>
+<table><thead><tr><th>HTTP</th><th>Формат ответа</th><th>Данные</th></tr></thead><tbody><tr><td>204</td><td>—</td><td>Без тела</td></tr></tbody></table>
+<a class="top" href="#methods">Все разделы ↑</a><div class="meta">NotificationsController_read</div></article></section><section><h2 id="schemas">Схемы данных <span class="docno">/ 62</span></h2><p>Каждая таблица описывает один объект запроса или ответа. Обязательное поле должно присутствовать в объекте. Значение <code>null</code> допустимо там, где это указано отдельно. Ограничения из OpenAPI дополнены правилами прикладной проверки в описаниях методов.</p><div class="index"><a href="#ApiErrorDto" class="jump">ApiErrorDto</a><a href="#AttachmentDto" class="jump">AttachmentDto</a><a href="#AttachmentsDto" class="jump">AttachmentsDto</a><a href="#EmailDto" class="jump">EmailDto</a><a href="#EntriesPageDto" class="jump">EntriesPageDto</a><a href="#EntryDto" class="jump">EntryDto</a><a href="#EntryInputDto" class="jump">EntryInputDto</a><a href="#ErrorDetailDto" class="jump">ErrorDetailDto</a><a href="#ExceptionInputDto" class="jump">ExceptionInputDto</a><a href="#GroupDto" class="jump">GroupDto</a><a href="#GroupInputDto" class="jump">GroupInputDto</a><a href="#GroupInvitationDto" class="jump">GroupInvitationDto</a><a href="#GroupInvitationInputDto" class="jump">GroupInvitationInputDto</a><a href="#GroupInvitationsPageDto" class="jump">GroupInvitationsPageDto</a><a href="#GroupJoinInputDto" class="jump">GroupJoinInputDto</a><a href="#GroupMaterialDto" class="jump">GroupMaterialDto</a><a href="#GroupMaterialInputDto" class="jump">GroupMaterialInputDto</a><a href="#GroupMaterialsPageDto" class="jump">GroupMaterialsPageDto</a><a href="#GroupMemberDto" class="jump">GroupMemberDto</a><a href="#GroupMembersPageDto" class="jump">GroupMembersPageDto</a><a href="#GroupRoleInputDto" class="jump">GroupRoleInputDto</a><a href="#GroupSubjectInputDto" class="jump">GroupSubjectInputDto</a><a href="#GroupTaskDto" class="jump">GroupTaskDto</a><a href="#GroupTaskEventDto" class="jump">GroupTaskEventDto</a><a href="#GroupTaskHistoryDto" class="jump">GroupTaskHistoryDto</a><a href="#GroupTaskInputDto" class="jump">GroupTaskInputDto</a><a href="#GroupTasksPageDto" class="jump">GroupTasksPageDto</a><a href="#GroupsPageDto" class="jump">GroupsPageDto</a><a href="#HealthDto" class="jump">HealthDto</a><a href="#LoginDto" class="jump">LoginDto</a><a href="#LoginResponseDto" class="jump">LoginResponseDto</a><a href="#MessageDto" class="jump">MessageDto</a><a href="#NewGroupInvitationDto" class="jump">NewGroupInvitationDto</a><a href="#NewGroupTaskInputDto" class="jump">NewGroupTaskInputDto</a><a href="#NotificationInboxDto" class="jump">NotificationInboxDto</a><a href="#NotificationNoticeDto" class="jump">NotificationNoticeDto</a><a href="#OccurrenceDto" class="jump">OccurrenceDto</a><a href="#OccurrencesDto" class="jump">OccurrencesDto</a><a href="#ProfileDto" class="jump">ProfileDto</a><a href="#RegisterDto" class="jump">RegisterDto</a><a href="#RegisterPushDto" class="jump">RegisterPushDto</a><a href="#ReminderSettingsDto" class="jump">ReminderSettingsDto</a><a href="#ReminderSettingsInputDto" class="jump">ReminderSettingsInputDto</a><a href="#ResetPasswordDto" class="jump">ResetPasswordDto</a><a href="#SemesterDto" class="jump">SemesterDto</a><a href="#SemesterInputDto" class="jump">SemesterInputDto</a><a href="#SemestersPageDto" class="jump">SemestersPageDto</a><a href="#SessionDto" class="jump">SessionDto</a><a href="#StatisticsDto" class="jump">StatisticsDto</a><a href="#SubjectDto" class="jump">SubjectDto</a><a href="#SubjectInputDto" class="jump">SubjectInputDto</a><a href="#SubjectsPageDto" class="jump">SubjectsPageDto</a><a href="#TaskDto" class="jump">TaskDto</a><a href="#TaskEventDto" class="jump">TaskEventDto</a><a href="#TaskHistoryDto" class="jump">TaskHistoryDto</a><a href="#TaskInputDto" class="jump">TaskInputDto</a><a href="#TasksPageDto" class="jump">TasksPageDto</a><a href="#TeacherDto" class="jump">TeacherDto</a><a href="#TeacherInputDto" class="jump">TeacherInputDto</a><a href="#TeachersPageDto" class="jump">TeachersPageDto</a><a href="#TransferGroupInputDto" class="jump">TransferGroupInputDto</a><a href="#UserDto" class="jump">UserDto</a></div><article id="ApiErrorDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#ApiErrorDto">ApiErrorDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>error</code></td><td><code><a href="#ErrorDetailDto">ErrorDetailDto</a></code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="AttachmentDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#AttachmentDto">AttachmentDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>name</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>mimeType</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>size</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr><tr><td><code>createdAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="AttachmentsDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#AttachmentsDto">AttachmentsDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#AttachmentDto">AttachmentDto</a>&gt;</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="EmailDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#EmailDto">EmailDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>email</code></td><td><code>string</code></td><td>Да</td><td>Пример &quot;student@example.com&quot;</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="EntriesPageDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#EntriesPageDto">EntriesPageDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#EntryDto">EntryDto</a>&gt;</code></td><td>Да</td><td>—</td></tr><tr><td><code>total</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="EntryDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#EntryDto">EntryDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>semesterId</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>subjectId</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>teacherId</code></td><td><code>string</code></td><td>Нет</td><td>Допускается <code>null</code></td></tr><tr><td><code>dayOfWeek</code></td><td><code>number</code></td><td>Да</td><td>Минимум 1. Максимум 7</td></tr><tr><td><code>startTime</code></td><td><code>string</code></td><td>Да</td><td>Пример &quot;09:00&quot;</td></tr><tr><td><code>endTime</code></td><td><code>string</code></td><td>Да</td><td>Пример &quot;10:30&quot;</td></tr><tr><td><code>parity</code></td><td><code>string</code></td><td>Да</td><td><code>ALL</code> / <code>EVEN</code> / <code>ODD</code></td></tr><tr><td><code>room</code></td><td><code>string</code></td><td>Нет</td><td>Допускается <code>null</code></td></tr><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="EntryInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#EntryInputDto">EntryInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>semesterId</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>subjectId</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>teacherId</code></td><td><code>string</code></td><td>Нет</td><td>Допускается <code>null</code></td></tr><tr><td><code>dayOfWeek</code></td><td><code>number</code></td><td>Да</td><td>Минимум 1. Максимум 7</td></tr><tr><td><code>startTime</code></td><td><code>string</code></td><td>Да</td><td>Пример &quot;09:00&quot;</td></tr><tr><td><code>endTime</code></td><td><code>string</code></td><td>Да</td><td>Пример &quot;10:30&quot;</td></tr><tr><td><code>parity</code></td><td><code>string</code></td><td>Да</td><td><code>ALL</code> / <code>EVEN</code> / <code>ODD</code></td></tr><tr><td><code>room</code></td><td><code>string</code></td><td>Нет</td><td>Допускается <code>null</code></td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="ErrorDetailDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#ErrorDetailDto">ErrorDetailDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>code</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>message</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>requestId</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="ExceptionInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#ExceptionInputDto">ExceptionInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>cancelled</code></td><td><code>boolean</code></td><td>Да</td><td>—</td></tr><tr><td><code>replacementDate</code></td><td><code>string / date</code></td><td>Нет</td><td>—</td></tr><tr><td><code>startTime</code></td><td><code>string</code></td><td>Нет</td><td>—</td></tr><tr><td><code>endTime</code></td><td><code>string</code></td><td>Нет</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupDto">GroupDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>ownerId</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>name</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>subjectName</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>role</code></td><td><code>string</code></td><td>Да</td><td><code>OWNER</code> / <code>MODERATOR</code> / <code>MEMBER</code></td></tr><tr><td><code>linkedSubjectId</code></td><td><code>string / uuid</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>createdAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupInputDto">GroupInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>subjectName</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>Нет</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupInvitationDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupInvitationDto">GroupInvitationDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>creatorId</code></td><td><code>string / uuid</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>createdAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>expiresAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>revokedAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>maxUses</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr><tr><td><code>uses</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr><tr><td><code>canRevoke</code></td><td><code>boolean</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupInvitationInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupInvitationInputDto">GroupInvitationInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>expiresInHours</code></td><td><code>number</code></td><td>Нет</td><td>Минимум 1. Максимум 720. По умолчанию 168</td></tr><tr><td><code>maxUses</code></td><td><code>number</code></td><td>Нет</td><td>Минимум 1. Максимум 250. По умолчанию 25</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupInvitationsPageDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupInvitationsPageDto">GroupInvitationsPageDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#GroupInvitationDto">GroupInvitationDto</a>&gt;</code></td><td>Да</td><td>—</td></tr><tr><td><code>total</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupJoinInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupJoinInputDto">GroupJoinInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>code</code></td><td><code>string</code></td><td>Да</td><td>Мин. длина 20. Макс. длина 20</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupMaterialDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupMaterialDto">GroupMaterialDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>groupId</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>authorId</code></td><td><code>string / uuid</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>authorName</code></td><td><code>string</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>title</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>createdAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>updatedAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>attachmentCount</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupMaterialInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupMaterialInputDto">GroupMaterialInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupMaterialsPageDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupMaterialsPageDto">GroupMaterialsPageDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#GroupMaterialDto">GroupMaterialDto</a>&gt;</code></td><td>Да</td><td>—</td></tr><tr><td><code>total</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupMemberDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupMemberDto">GroupMemberDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>userId</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>displayName</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>role</code></td><td><code>string</code></td><td>Да</td><td><code>OWNER</code> / <code>MODERATOR</code> / <code>MEMBER</code></td></tr><tr><td><code>joinedAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>blocked</code></td><td><code>boolean</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupMembersPageDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupMembersPageDto">GroupMembersPageDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#GroupMemberDto">GroupMemberDto</a>&gt;</code></td><td>Да</td><td>—</td></tr><tr><td><code>total</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupRoleInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupRoleInputDto">GroupRoleInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>role</code></td><td><code>string</code></td><td>Да</td><td><code>MEMBER</code> / <code>MODERATOR</code></td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupSubjectInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupSubjectInputDto">GroupSubjectInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>subjectId</code></td><td><code>string / uuid</code></td><td>Да</td><td>Допускается <code>null</code></td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupTaskDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupTaskDto">GroupTaskDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>dueAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>deadlineRevision</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr><tr><td><code>completedAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>deadlineAtCompletion</code></td><td><code>string / date-time</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>status</code></td><td><code>string</code></td><td>Да</td><td><code>OPEN</code> / <code>OVERDUE</code> / <code>COMPLETED_ON_TIME</code> / <code>COMPLETED_LATE</code></td></tr><tr><td><code>groupId</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>groupName</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>authorId</code></td><td><code>string / uuid</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>authorName</code></td><td><code>string</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>mode</code></td><td><code>string</code></td><td>Да</td><td><code>INDIVIDUAL</code> / <code>SHARED</code></td></tr><tr><td><code>canComplete</code></td><td><code>boolean</code></td><td>Да</td><td>—</td></tr><tr><td><code>canEdit</code></td><td><code>boolean</code></td><td>Да</td><td>—</td></tr><tr><td><code>canDelete</code></td><td><code>boolean</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupTaskEventDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupTaskEventDto">GroupTaskEventDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>kind</code></td><td><code>string</code></td><td>Да</td><td><code>COMPLETED</code> / <code>REOPENED</code></td></tr><tr><td><code>createdAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>deadlineSnapshot</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>actorName</code></td><td><code>string</code></td><td>Да</td><td>Допускается <code>null</code></td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupTaskHistoryDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupTaskHistoryDto">GroupTaskHistoryDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#GroupTaskEventDto">GroupTaskEventDto</a>&gt;</code></td><td>Да</td><td>—</td></tr><tr><td><code>total</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupTaskInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupTaskInputDto">GroupTaskInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>dueAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupTasksPageDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupTasksPageDto">GroupTasksPageDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#GroupTaskDto">GroupTaskDto</a>&gt;</code></td><td>Да</td><td>—</td></tr><tr><td><code>total</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="GroupsPageDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#GroupsPageDto">GroupsPageDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#GroupDto">GroupDto</a>&gt;</code></td><td>Да</td><td>—</td></tr><tr><td><code>total</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="HealthDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#HealthDto">HealthDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>string</code></td><td>Да</td><td><code>ok</code></td></tr><tr><td><code>service</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>version</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>timestamp</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="LoginDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#LoginDto">LoginDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>email</code></td><td><code>string</code></td><td>Да</td><td>Пример &quot;student@example.com&quot;</td></tr><tr><td><code>password</code></td><td><code>string</code></td><td>Да</td><td>Мин. длина 1. Макс. длина 128</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="LoginResponseDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#LoginResponseDto">LoginResponseDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>user</code></td><td><code><a href="#UserDto">UserDto</a></code></td><td>Да</td><td>—</td></tr><tr><td><code>token</code></td><td><code>string</code></td><td>Да</td><td>Токен сессии для Authorization: Bearer. Сохраните в SecureStore.</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="MessageDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#MessageDto">MessageDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>message</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="NewGroupInvitationDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#NewGroupInvitationDto">NewGroupInvitationDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>creatorId</code></td><td><code>string / uuid</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>createdAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>expiresAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>revokedAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>maxUses</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr><tr><td><code>uses</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr><tr><td><code>canRevoke</code></td><td><code>boolean</code></td><td>Да</td><td>—</td></tr><tr><td><code>code</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>url</code></td><td><code>string / uri</code></td><td>Да</td><td>Ссылка для открытия приглашения в UniFlow на Android.</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="NewGroupTaskInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#NewGroupTaskInputDto">NewGroupTaskInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>dueAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>mode</code></td><td><code>string</code></td><td>Да</td><td><code>INDIVIDUAL</code> / <code>SHARED</code></td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="NotificationInboxDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#NotificationInboxDto">NotificationInboxDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#NotificationNoticeDto">NotificationNoticeDto</a>&gt;</code></td><td>Да</td><td>—</td></tr><tr><td><code>unreadCount</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="NotificationNoticeDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#NotificationNoticeDto">NotificationNoticeDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>kind</code></td><td><code>string</code></td><td>Да</td><td><code>PERSONAL</code> / <code>GROUP</code></td></tr><tr><td><code>taskId</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>groupId</code></td><td><code>string / uuid</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>scheduledAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>createdAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>readAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>Допускается <code>null</code></td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="OccurrenceDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#OccurrenceDto">OccurrenceDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>entryId</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>semesterId</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>subjectName</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>color</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>teacherName</code></td><td><code>string</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>room</code></td><td><code>string</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>originalDate</code></td><td><code>string / date</code></td><td>Да</td><td>—</td></tr><tr><td><code>date</code></td><td><code>string / date</code></td><td>Да</td><td>—</td></tr><tr><td><code>startsAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>endsAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>cancelled</code></td><td><code>boolean</code></td><td>Да</td><td>—</td></tr><tr><td><code>moved</code></td><td><code>boolean</code></td><td>Да</td><td>—</td></tr><tr><td><code>weekNumber</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="OccurrencesDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#OccurrencesDto">OccurrencesDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#OccurrenceDto">OccurrenceDto</a>&gt;</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="ProfileDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#ProfileDto">ProfileDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>displayName</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>timeZone</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="RegisterDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#RegisterDto">RegisterDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>email</code></td><td><code>string</code></td><td>Да</td><td>Пример &quot;student@example.com&quot;</td></tr><tr><td><code>password</code></td><td><code>string</code></td><td>Да</td><td>Мин. длина 12. Макс. длина 128</td></tr><tr><td><code>displayName</code></td><td><code>string</code></td><td>Да</td><td>Мин. длина 2. Макс. длина 80</td></tr><tr><td><code>timeZone</code></td><td><code>string</code></td><td>Да</td><td>Пример &quot;Asia/Novosibirsk&quot;</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="RegisterPushDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#RegisterPushDto">RegisterPushDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>transport</code></td><td><code>string</code></td><td>Да</td><td><code>ANDROID</code></td></tr><tr><td><code>address</code></td><td><code>string</code></td><td>Да</td><td>Мин. длина 20. Макс. длина 1024. Токен FCM устройства Android.</td></tr><tr><td><code>refreshOnly</code></td><td><code>boolean</code></td><td>Нет</td><td>Обновляет только активную подписку текущей сессии.</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="ReminderSettingsDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#ReminderSettingsDto">ReminderSettingsDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>boolean</code></td><td>Да</td><td>—</td></tr><tr><td><code>minutesBefore</code></td><td><code>number</code></td><td>Да</td><td>Минимум 1. Максимум 10080</td></tr><tr><td><code>androidAvailable</code></td><td><code>boolean</code></td><td>Да</td><td>—</td></tr><tr><td><code>subscribed</code></td><td><code>array&lt;string&gt;</code></td><td>Да</td><td><code>ANDROID</code></td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="ReminderSettingsInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#ReminderSettingsInputDto">ReminderSettingsInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>boolean</code></td><td>Да</td><td>—</td></tr><tr><td><code>minutesBefore</code></td><td><code>number</code></td><td>Да</td><td>Минимум 1. Максимум 10080</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="ResetPasswordDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#ResetPasswordDto">ResetPasswordDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>token</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>password</code></td><td><code>string</code></td><td>Да</td><td>Мин. длина 12. Макс. длина 128</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="SemesterDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#SemesterDto">SemesterDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>startDate</code></td><td><code>string / date</code></td><td>Да</td><td>—</td></tr><tr><td><code>endDate</code></td><td><code>string / date</code></td><td>Да</td><td>—</td></tr><tr><td><code>weekStartDate</code></td><td><code>string / date</code></td><td>Да</td><td>—</td></tr><tr><td><code>timeZone</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="SemesterInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#SemesterInputDto">SemesterInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>startDate</code></td><td><code>string / date</code></td><td>Да</td><td>—</td></tr><tr><td><code>endDate</code></td><td><code>string / date</code></td><td>Да</td><td>—</td></tr><tr><td><code>weekStartDate</code></td><td><code>string / date</code></td><td>Да</td><td>—</td></tr><tr><td><code>timeZone</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="SemestersPageDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#SemestersPageDto">SemestersPageDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#SemesterDto">SemesterDto</a>&gt;</code></td><td>Да</td><td>—</td></tr><tr><td><code>total</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="SessionDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#SessionDto">SessionDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>user</code></td><td><code><a href="#UserDto">UserDto</a></code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="StatisticsDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#StatisticsDto">StatisticsDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>total</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr><tr><td><code>open</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr><tr><td><code>completedOnTime</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr><tr><td><code>completedLate</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr><tr><td><code>overdue</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr><tr><td><code>completionRate</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="SubjectDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#SubjectDto">SubjectDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>color</code></td><td><code>string</code></td><td>Да</td><td>Пример &quot;#6554D9&quot;</td></tr><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="SubjectInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#SubjectInputDto">SubjectInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>color</code></td><td><code>string</code></td><td>Да</td><td>Пример &quot;#6554D9&quot;</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="SubjectsPageDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#SubjectsPageDto">SubjectsPageDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#SubjectDto">SubjectDto</a>&gt;</code></td><td>Да</td><td>—</td></tr><tr><td><code>total</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="TaskDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#TaskDto">TaskDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>dueAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>deadlineRevision</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr><tr><td><code>subjectId</code></td><td><code>string / uuid</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>subjectName</code></td><td><code>string</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>subjectColor</code></td><td><code>string</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>completedAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>deadlineAtCompletion</code></td><td><code>string / date-time</code></td><td>Да</td><td>Допускается <code>null</code></td></tr><tr><td><code>status</code></td><td><code>string</code></td><td>Да</td><td><code>OPEN</code> / <code>OVERDUE</code> / <code>COMPLETED_ON_TIME</code> / <code>COMPLETED_LATE</code></td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="TaskEventDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#TaskEventDto">TaskEventDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>kind</code></td><td><code>string</code></td><td>Да</td><td><code>COMPLETED</code> / <code>REOPENED</code></td></tr><tr><td><code>createdAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>deadlineSnapshot</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="TaskHistoryDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#TaskHistoryDto">TaskHistoryDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#TaskEventDto">TaskEventDto</a>&gt;</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="TaskInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#TaskInputDto">TaskInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>dueAt</code></td><td><code>string / date-time</code></td><td>Да</td><td>—</td></tr><tr><td><code>subjectId</code></td><td><code>string / uuid</code></td><td>Нет</td><td>Допускается <code>null</code></td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="TasksPageDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#TasksPageDto">TasksPageDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#TaskDto">TaskDto</a>&gt;</code></td><td>Да</td><td>—</td></tr><tr><td><code>total</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="TeacherDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#TeacherDto">TeacherDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>email</code></td><td><code>string</code></td><td>Нет</td><td>Допускается <code>null</code></td></tr><tr><td><code>phone</code></td><td><code>string</code></td><td>Нет</td><td>Допускается <code>null</code></td></tr><tr><td><code>notes</code></td><td><code>string</code></td><td>Нет</td><td>Допускается <code>null</code></td></tr><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="TeacherInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#TeacherInputDto">TeacherInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>email</code></td><td><code>string</code></td><td>Нет</td><td>Допускается <code>null</code></td></tr><tr><td><code>phone</code></td><td><code>string</code></td><td>Нет</td><td>Допускается <code>null</code></td></tr><tr><td><code>notes</code></td><td><code>string</code></td><td>Нет</td><td>Допускается <code>null</code></td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="TeachersPageDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#TeachersPageDto">TeachersPageDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>array&lt;<a href="#TeacherDto">TeacherDto</a>&gt;</code></td><td>Да</td><td>—</td></tr><tr><td><code>total</code></td><td><code>number</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="TransferGroupInputDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#TransferGroupInputDto">TransferGroupInputDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>userId</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article><article id="UserDto" data-category="Схемы данных"><h3><span class="verb dto">DTO</span> <a href="#UserDto">UserDto</a></h3>
+<table><thead><tr><th>Поле</th><th>Тип</th><th>Обязательно</th><th>Ограничения и примеры</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string / uuid</code></td><td>Да</td><td>—</td></tr><tr><td><code>email</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>displayName</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr><tr><td><code>timeZone</code></td><td><code>string</code></td><td>Да</td><td>—</td></tr></tbody></table>
+<a href="#schemas">Все схемы ↑</a></article></section>
+</main></div>
+<script>const field=document.querySelector('input'),panel=document.getElementById('matches');
+const entries=[...document.querySelectorAll('article')].map(entry=>{
+  const heading=entry.querySelector('h3').innerText.trim().replace(/\s+/g,' ');
+  const info=entry.querySelector('p')?.textContent || 'Схема данных';
+  return {id:entry.id,heading,info,tokens:(heading+' '+entry.innerText+' '+entry.dataset.category).toLowerCase()};
+});
+const dismiss=()=>{panel.hidden=true;field.setAttribute('aria-expanded','false')};
+function suggest(){
+  const q=field.value.trim().toLowerCase();
+  if(!q){dismiss();return}
+  const keys=q.split(/\s+/);
+  const hits=entries.filter(item=>keys.every(word=>item.tokens.includes(word)));
+  const rank=item=>item.heading.toLowerCase().includes(q)?0:item.info.toLowerCase().includes(q)?1:2;
+  hits.sort((a,b)=>rank(a)-rank(b));
+  panel.replaceChildren();
+  if(!hits.length)panel.textContent='Совпадений нет. Попробуйте другое название или путь.';
+  for(const item of hits){
+    const link=document.createElement('a'),caption=document.createElement('small');
+    link.href='#'+item.id;link.textContent=item.heading;caption.textContent=item.info;
+    link.append(caption);link.addEventListener('click',dismiss);panel.append(link);
+  }
+  panel.hidden=false;field.setAttribute('aria-expanded','true');
+}
+field.addEventListener('input',suggest);
+field.addEventListener('focus',suggest);
+field.addEventListener('click',suggest);
+document.querySelector('.search').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){field.focus();dismiss();return}
+  if(panel.hidden)return;
+  if(e.target===field && e.key==='Enter'){e.preventDefault();panel.querySelector('a')?.click();field.blur()}
+  if(e.key==='ArrowDown'){e.preventDefault();(e.target===field?panel.querySelector('a'):e.target.nextElementSibling)?.focus()}
+  if(e.key==='ArrowUp'){e.preventDefault();(e.target.previousElementSibling||field).focus()}
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))dismiss()});
+document.addEventListener('focusin',e=>{if(!e.target.closest('.search'))dismiss()});
+const sidebar=[...document.querySelectorAll('nav a')];
+function highlight(){
+ const active=sidebar.filter(link=>document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top<=112).pop();
+ for(const link of sidebar)link.classList.toggle('active',active===link);
+}
+window.addEventListener('scroll',highlight,{passive:true});highlight();</script>
+</body></html>
